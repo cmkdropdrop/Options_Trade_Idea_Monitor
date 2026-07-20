@@ -7,3 +7,6 @@ Do not import any code that is related to the pytorch / GAN strategies - only co
 Main changes will be going from intraday to swing trading und not using any order book data!!
 
 Do not invent / create any of the key scripts.
+
+No running updates on data
+
