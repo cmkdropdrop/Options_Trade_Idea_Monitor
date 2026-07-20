@@ -1,0 +1,81 @@
+{
+  "audit_kind": "post_hoc_economic_benchmark_sensitivity",
+  "selection_effect": "invalidation_only_not_used_to_reselect_models",
+  "block_days": 10,
+  "bootstrap_replicates": 1000,
+  "audited_target_horizon_specifications": 15,
+  "configured_decision_eligible_audited": 9,
+  "natural_benchmark_sensitivity_passes": 5,
+  "natural_benchmark_sensitivity_failures": 4,
+  "configured_eligible_results": [
+    {
+      "target": "deep_tail_80_share_repricing",
+      "horizon": 1,
+      "economic_benchmark": "pit_asset_tenor_level_mean",
+      "natural_benchmark_sensitivity_pass": true
+    },
+    {
+      "target": "deep_tail_80_share_repricing",
+      "horizon": 2,
+      "economic_benchmark": "pit_asset_tenor_level_mean",
+      "natural_benchmark_sensitivity_pass": true
+    },
+    {
+      "target": "deep_tail_80_share_repricing",
+      "horizon": 3,
+      "economic_benchmark": "pit_asset_tenor_level_mean",
+      "natural_benchmark_sensitivity_pass": true
+    },
+    {
+      "target": "deep_tail_80_share_repricing",
+      "horizon": 5,
+      "economic_benchmark": "pit_asset_tenor_level_mean",
+      "natural_benchmark_sensitivity_pass": true
+    },
+    {
+      "target": "deep_tail_90_share_repricing",
+      "horizon": 1,
+      "economic_benchmark": "pit_asset_tenor_level_mean",
+      "natural_benchmark_sensitivity_pass": true
+    },
+    {
+      "target": "residual_skew_repricing",
+      "horizon": 2,
+      "economic_benchmark": "zero_residual_level",
+      "natural_benchmark_sensitivity_pass": false
+    },
+    {
+      "target": "residual_skew_repricing",
+      "horizon": 3,
+      "economic_benchmark": "zero_residual_level",
+      "natural_benchmark_sensitivity_pass": false
+    },
+    {
+      "target": "residual_skew_repricing",
+      "horizon": 4,
+      "economic_benchmark": "zero_residual_level",
+      "natural_benchmark_sensitivity_pass": false
+    },
+    {
+      "target": "residual_skew_repricing",
+      "horizon": 5,
+      "economic_benchmark": "zero_residual_level",
+      "natural_benchmark_sensitivity_pass": false
+    }
+  ],
+  "source_artifacts": {
+    "forecast_candidate_predictions.parquet": {
+      "sha256": "f229e4ab34ac64799fb3e5153b97066c76be8ff2c4835057e0d30762c7638c29",
+      "bytes": 9389051
+    },
+    "forecast_targets.parquet": {
+      "sha256": "99184d44d0a9f180d43d163f98ccb424048e181e5fe776d3476536c38ba755af",
+      "bytes": 2417494
+    },
+    "forecast_decision_metrics.parquet": {
+      "sha256": "1d0cb41d4403c8e4dca268599f02b5bf44587ad5cd67f02a5b1c975568e289af",
+      "bytes": 58316
+    }
+  },
+  "interpretation": "A failure downgrades the configured result. A pass is supporting sensitivity evidence, not fresh validation, because this audit was added after reviewing results."
+}

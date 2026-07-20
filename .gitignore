@@ -1,0 +1,39 @@
+# Licensed/raw market data and generated artifacts stay local.
+data/raw/**
+data/processed/**
+outputs/**
+# Superseded material sorted out of the work-sample storyline; never shipped.
+old/**
+# Materialized receiver folder; reproducible from the allowlisted clean builder.
+clean/
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!outputs/.gitkeep
+!outputs/classic_trade_ideas.json
+!outputs/classic_trade_ideas.csv
+!outputs/current_surface_monitor.json
+!outputs/trade_idea_validation.json
+!outputs/summary.json
+!outputs/candidate_feasibility_summary.json
+!outputs/validation.json
+!outputs/ml_decision_summary.json
+!outputs/ml_forecast_summary.json
+!outputs/economic_benchmark_audit.json
+!outputs/coverage_sensitivity_audit.json
+!outputs/historical_worked_case.json
+!outputs/forecast_validation.json
+!outputs/trade_cards.json
+!outputs/surface_build_manifest.json
+!outputs/signal_build_manifest.json
+!docs/figures/volatility_surface_fit.png
+!docs/figures/feature_importance_summary.png
+!docs/figures/trade_idea_ranking.png
+!.github/workflows/*.yml
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.venv/
+.env

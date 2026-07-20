@@ -1,0 +1,20 @@
+name: tests
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements-lock.txt
+      - run: pip install --no-deps -e .
+      - run: python -m pytest -q tests/test_public_snapshot.py
+      - run: python -m pytest -q
+      - run: python -m ruff check src tests dashboard scripts
+      - run: python -m energy_rv snapshot
+      - name: Package, extract and verify the receiver copy
+        run: python scripts/verify_work_sample_package.py

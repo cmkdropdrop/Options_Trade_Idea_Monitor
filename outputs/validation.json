@@ -1,0 +1,113 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "point_in_time_instruments",
+      "passed": true,
+      "detail": {
+        "rows": 131654,
+        "activation_or_expiration_violations": 0,
+        "snapshot_availability_violations": 0
+      }
+    },
+    {
+      "name": "surface_and_signal_build_provenance",
+      "passed": true,
+      "detail": {
+        "manifests": [
+          {
+            "passed": true,
+            "stage": "surface",
+            "inputs": 263,
+            "outputs": 7,
+            "mismatches": []
+          },
+          {
+            "passed": true,
+            "stage": "signals",
+            "inputs": 2,
+            "outputs": 4,
+            "mismatches": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "settlement_reference_dates",
+      "passed": true,
+      "detail": {
+        "raw_stale_reference_records": 5,
+        "stale_records_used_by_surface": []
+      }
+    },
+    {
+      "name": "dataset_condition_exclusions",
+      "passed": true,
+      "detail": {
+        "excluded_dates": [
+          "2025-09-17",
+          "2025-09-24"
+        ],
+        "overlap": []
+      }
+    },
+    {
+      "name": "surface_outputs",
+      "passed": true,
+      "detail": {
+        "listed_surfaces": 931,
+        "rejections": 0,
+        "finite": true,
+        "inside_iv_bounds": true
+      }
+    },
+    {
+      "name": "signal_training_precedes_prediction",
+      "passed": true,
+      "detail": {
+        "scores": 1353,
+        "violations": 0
+      }
+    },
+    {
+      "name": "candidate_signal_precedes_quote_window",
+      "passed": true,
+      "detail": {
+        "review_candidates": 0,
+        "violations": 0,
+        "chronology_failures": 24,
+        "invalid_chronology_codes": [],
+        "null_chronology_codes": 0,
+        "code_gate_mismatches": 0,
+        "quote_timestamp_violations": 0
+      }
+    },
+    {
+      "name": "candidate_feasibility_has_no_strategy_performance_fields",
+      "passed": true,
+      "detail": {
+        "candidates": 24,
+        "missing_columns": [],
+        "prohibited_performance_columns": [],
+        "prohibited_detail_keys": [],
+        "invalid_statuses": [],
+        "semantic_violations": []
+      }
+    },
+    {
+      "name": "trade_cards_fail_closed_contract",
+      "passed": true,
+      "detail": {
+        "cards": 3,
+        "semantic_violations": []
+      }
+    },
+    {
+      "name": "no_embedded_databento_key",
+      "passed": true,
+      "detail": {
+        "matching_files": []
+      }
+    }
+  ]
+}

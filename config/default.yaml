@@ -1,0 +1,259 @@
+project:
+  name: CME Energy Options Surface Monitor and Classic Trade Idea Generator
+  timezone: UTC
+  random_seed: 42
+
+data:
+  # Hard safety boundary for this work sample: no Databento API request is permitted.
+  allow_databento_requests: false
+  dataset: GLBX.MDP3
+  start: "2024-01-03"
+  end: "2026-07-15"
+  sample_frequency: W-WED
+  definition_frequency: BMS
+  max_workers: 6
+  request_retries: 3
+  max_request_cost_usd: 1.00
+  # Archived quote window for the historical feasibility audit. Settlement
+  # signals in the supplied snapshot arrive later, so chronology blocks every row.
+  bbo_window_start_utc: "18:00"
+  bbo_window_end_utc: "18:30"
+
+forecast:
+  local_source_dir: "../energy_options_signal_lab/data/processed"
+  horizons: [1, 2, 3, 4, 5]
+  min_quality: 0.25
+  max_features: 100
+  min_train_dates: 100
+  test_dates: 21
+  embargo_days: 5
+  final_holdout_start: "2026-05-01"
+  estimators: 450
+  learning_rate: 0.03
+  max_depth: 3
+  min_child_weight: 15
+  subsample: 0.80
+  colsample_bytree: 0.80
+  reg_lambda: 10.0
+  reg_alpha: 0.10
+  early_stopping_rounds: 40
+  workers: 4
+  pfi_repeats: 20
+  pfi_block_days: 5
+  null_permutations: 999
+  # Primary block equals the maximum forecast horizon; confirmation doubles it.
+  # A 20-day stress block is reported but not used as a gate because the one-year
+  # sample leaves too few independent block arrangements for useful test power.
+  null_block_days: 5
+  null_confirmation_block_days: 10
+  null_stress_block_days: 20
+  calibration_min_observations: 100
+  interval_lower: 0.10
+  interval_upper: 0.90
+  development_gate_r2: 0.0
+  development_gate_abs_rank_ic: 0.05
+  development_gate_fdr_q: 0.10
+  development_gate_brier_skill: 0.0
+  holdout_gate_r2: 0.0
+  holdout_gate_rank_ic: 0.03
+  holdout_gate_brier_skill: 0.0
+  loco_bootstrap_replicates: 500
+  loco_bootstrap_block_days: 10
+  loco_fdr_q: 0.10
+  explain_max_specs: 12
+  shap_rows_per_fold: 15
+  shap_top_k: 10
+  shap_development_min_top_k_frequency: 0.40
+  shap_development_min_importance_share: 0.01
+  shap_holdout_min_importance_share: 0.005
+  shap_min_abs_direction_spearman: 0.20
+  live_probability_threshold: 0.65
+  live_min_expected_move_scale: 0.25
+  max_live_staleness_business_days: 1
+  # Decision-layer model comparison. Every candidate uses the same purged outer
+  # folds as XGBoost; linear hyperparameters are selected on an inner temporal split.
+  benchmark_ridge_alphas: [0.1, 1.0, 10.0, 100.0]
+  benchmark_elasticnet_alphas: [0.001, 0.01, 0.05]
+  benchmark_elasticnet_l1_ratios: [0.1, 0.5, 0.9]
+  benchmark_linear_max_iter: 20000
+  decision_bootstrap_replicates: 1000
+  decision_bootstrap_block_days: 10
+  decision_require_holdout_edge_ci: true
+  decision_required_positive_assets: 2
+  decision_required_positive_tenors: 2
+  decision_linear_top_k: 5
+  decision_linear_min_sign_stability: 0.75
+  decision_linear_min_importance_share: 0.01
+  decision_linear_holdout_min_importance_share: 0.005
+
+# Direct classic-trade research layer. All source files are copied from an
+# already existing local research cache; this path never instantiates a
+# Databento client. Features are observed at t. The forecast target starts on
+# the next surface date and measures the later change in the defining classic
+# surface quantity. Separately, fixed t-chain legs and later BBO paths provide
+# availability and a conservative execution-cost hurdle.
+trade_ideas:
+  local_source_dir: "../energy_options_signal_lab/data/processed"
+  families:
+    - atm_straddle
+    - risk_reversal_25d
+    - butterfly_25d
+    - put_wing_10d_25d
+    - atm_calendar_30x90
+  tenors: [30, 60, 90]
+  horizons: [3, 5]
+  # The public monitor uses the more executable 3-session horizon. Five sessions
+  # remain a predeclared stability diagnostic and cannot displace the primary card.
+  primary_horizon_sessions: 3
+  option_fee_per_contract: 1.50
+  futures_fee_per_contract: 1.25
+  min_quality: 0.35
+  min_train_dates: 100
+  min_train_rows: 120
+  test_dates: 21
+  embargo_days: 5
+  final_holdout_start: "2026-05-01"
+  ridge_alphas: [0.1, 1.0, 10.0, 100.0]
+  inner_validation_fraction: 0.15
+  inner_min_validation_dates: 10
+  inner_min_train_dates: 60
+  winsor_lower_quantile: 0.01
+  winsor_upper_quantile: 0.99
+  null_permutations: 499
+  null_block_days: 10
+  bootstrap_replicates: 1000
+  bootstrap_block_days: 10
+  fdr_q: 0.10
+  development_min_oos_r2_vs_zero: 0.0
+  development_min_oos_r2_vs_historical_mean: 0.0
+  development_min_abs_rank_ic: 0.05
+  holdout_min_oos_r2_vs_zero: 0.0
+  holdout_min_oos_r2_vs_historical_mean: 0.0
+  holdout_min_rank_ic: 0.03
+  require_full_vs_surface_development_ci: true
+  require_full_vs_surface_holdout_positive: true
+  cost_quantile: 0.90
+  interval_lower: 0.10
+  interval_upper: 0.90
+  max_staleness_business_days: 1
+  current_min_direction_probability: 0.65
+  current_require_positive_net_interval: true
+  predeclared_interaction_ridge_alpha: 10.0
+  # Ranking-only package economics. The side is fixed upstream by the feature
+  # model; these settings only summarize completed historical fixed-leg markouts.
+  risk_reward_minimum_observations: 30
+  risk_reward_bootstrap_replicates: 1000
+  risk_reward_bootstrap_block_observations: 10
+  # Receiver-safe surface-fit view: individual option rows stay local; only
+  # rounded liquidity-weighted bins and a deterministic fitted curve are published.
+  surface_fit_public_bins: 10
+  surface_fit_curve_points: 81
+
+# Post-hoc measurement-sensitivity rules. They do not promote models or turn
+# retrospective results into robust signals. Both t and t+h must meet the common
+# support; stable coverage additionally limits changes in strip boundaries/counts.
+coverage_audit:
+  quality_score_min: 0.25
+  surface_points_min: 7
+  put_points_min: 3
+  common_left_strike_ratio_max: 0.80
+  common_right_strike_ratio_min: 1.20
+  max_abs_left_boundary_change: 0.02
+  max_abs_right_boundary_change: 0.02
+  max_abs_put_points_change: 2.0
+  max_abs_surface_points_change: 4.0
+  bootstrap_block_days: 10
+  bootstrap_replicates: 1000
+
+universe:
+  min_dte: 14
+  max_dte: 125
+  target_dtes: [30, 60, 90]
+  listed_expiries: 5
+  regular_maturity_week: 255
+  max_strikes_per_option_type: 70
+  products:
+    LO:
+      label: WTI
+      underlying_root: CL
+      option_parent: LO.OPT
+      contract_size: 1000.0
+      price_tick: 0.01
+      strike_ratio_min: 0.58
+      strike_ratio_max: 1.45
+    "ON":
+      label: Henry Hub
+      underlying_root: NG
+      option_parent: ON.OPT
+      contract_size: 10000.0
+      price_tick: 0.001
+      strike_ratio_min: 0.40
+      strike_ratio_max: 1.90
+
+pricing:
+  default_rate: 0.04
+  tree_steps: 120
+  iv_lower: 0.01
+  iv_upper: 3.50
+
+surface:
+  min_points: 7
+  min_open_interest: 1
+  max_abs_log_moneyness: 0.65
+  robust_huber_epsilon: 1.35
+  min_iv: 0.03
+  max_iv: 3.00
+  max_constant_maturity_extrapolation_days: 14
+  min_quality_for_signal: 0.25
+
+signals:
+  training_observations: 52
+  min_training_observations: 52
+  pca_components: 3
+  event_threshold_z: 2.0
+  reset_threshold_z: 0.5
+  diagnostic_horizons: [1, 2, 4]
+  seasonal_harmonics: true
+
+candidate_assessment:
+  quote_max_age_minutes: 20
+  max_contracts_per_leg: 25
+  # Gross absolute listed-leg vega budget per one parallel IV point. This is
+  # deliberately distinct from normal-butterfly point value; beta hedge sizing
+  # uses the latter and both measures are persisted on each executable leg.
+  target_dollar_vega: 1000.0
+  feasibility_audit_months: 12
+  feasibility_audit_max_events: 24
+  # These are deliberately modest, illustrative work-sample guardrails. They
+  # are NOT employer/desk limits, delegated risk authority, or permission to
+  # place an order. A real desk profile must replace them before operational use.
+  candidate_risk_limits:
+    profile_name: ILLUSTRATIVE_WORK_SAMPLE_LIMITS_V1
+    authority: WORK_SAMPLE_ONLY_NOT_DESK_APPROVED
+    desk_approved: false
+    max_signal_age_business_days: 5
+    max_bid_ask_width_ticks: 6.0
+    max_futures_bid_ask_width_ticks: 4.0
+    per_option_contract_fee_usd: 1.50
+    per_futures_contract_fee_usd: 1.25
+    max_total_cost_usd: 1000.0
+    max_abs_residual_delta_contracts: 0.50
+    max_static_expiry_component_loss_usd: 20000.0
+    # A two-normal-butterfly-residual-vol-point move, where
+    # dR=dF_target-beta*dF_benchmark, must at least recover archived BBO crossing
+    # and fees; otherwise the worked case is a disciplined NO_TRADE.
+    max_relative_fly_cost_breakeven_vol_points: 2.0
+    max_abs_net_greeks_by_asset:
+      LO:
+        gamma_1pct_futures_contracts: 5.0
+        vega: 2500.0
+        theta: 1000.0
+        vanna: 500.0
+        volga: 100.0
+      "ON":
+        gamma_1pct_futures_contracts: 5.0
+        vega: 25000.0
+        theta: 10000.0
+        vanna: 5000.0
+        volga: 1000.0
+    max_scenario_loss_usd: 2500.0

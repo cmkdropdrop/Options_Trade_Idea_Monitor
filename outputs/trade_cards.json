@@ -1,0 +1,746 @@
+[
+  {
+    "card_id": "ML-2026-07-14-01",
+    "lens_origin": "DAILY_ML_FORECAST",
+    "assessment_scope": "FEATURE_BASED_TRADE_CANDIDATE_NOT_STRATEGY_BACKTEST",
+    "assessment_status": "NO_TRADE",
+    "analysis_date": "2026-07-14",
+    "expected_latest_session": "2026-07-17",
+    "stored_expected_latest_session": "2026-07-17",
+    "staleness_business_days_at_assessment": 3,
+    "forecast_id": "deep_tail_80_share_repricing_3D_LO_90D_trader_ridge",
+    "selection_evidence": {
+      "origin": "DAILY_ML_FORECAST",
+      "selection_rule": "configured_decision_evidence -> natural_benchmark_pass -> live_driver_eligible -> current_trigger -> confidence_score",
+      "selection_rank": 1,
+      "ranking_inputs": {
+        "natural_benchmark_pass": true,
+        "live_driver_eligible": true,
+        "current_trigger": true,
+        "confidence_score": 0.2599838305265805
+      },
+      "weekly_rv_zscore_used_for_selection": false,
+      "historical_execution_drill_used_for_selection": false
+    },
+    "candidate_question": "Will the observed sub-80% downside-tail variance share revert toward its recent norm over the forecast horizon?",
+    "market_hypothesis": "The fitted relationship is mean-reverting, not momentum: unusually low tail shares and recent declines have historically preceded a rebound. The measure is relative, so a forecast increase does not by itself say whether the far-put numerator rises or the body denominator falls.",
+    "structure_hypothesis": "First decompose forecast tail-share change into far-put and body variance. Only if absolute wing repricing supports the view should a vega-scaled downside-wing-versus-body package be mapped to listed strikes and checked against live quotes.",
+    "forecast_evidence": {
+      "target": "deep_tail_80_share_repricing",
+      "display_name": "sub-80% forward tail-variance share",
+      "asset": "LO",
+      "tenor_dte": 90,
+      "horizon_sessions": 3,
+      "champion_model": "trader_ridge",
+      "benchmark_model": "zero_change",
+      "forecast_direction": "UP",
+      "current_value": 0.03823297908768743,
+      "expected_change": 0.011411507606826935,
+      "interval_low": -0.005861867588349575,
+      "interval_high": 0.02636229028818654,
+      "directional_probability": 0.816146540027137,
+      "probability_interpretation": "empirical probability of target direction, not probability of profit",
+      "natural_benchmark": "pit_asset_tenor_level_mean",
+      "natural_benchmark_sensitivity": "PASS",
+      "forecast_status": "STALE_DECISION_SIGNAL"
+    },
+    "feature_evidence": {
+      "attributions": [
+        {
+          "feature": "target_current_value",
+          "feature_group": "target_history",
+          "feature_value": 0.03823297908768743,
+          "feature_state_robust_z": -2.53155391173069,
+          "attribution": 0.007513839149164788,
+          "attribution_method": "exact_linear_SHAP",
+          "incremental_evidence": "PROVISIONAL_LOFO_WITH_FIXED_PERIOD_POINT_REPLICATION",
+          "strong_holdout_interval": false,
+          "causal_interpretation": false
+        },
+        {
+          "feature": "asset_is_gas",
+          "feature_group": "contract_context",
+          "feature_value": 0.0,
+          "feature_state_robust_z": "NOT_EVALUATED",
+          "attribution": -0.003689135273042332,
+          "attribution_method": "exact_linear_SHAP",
+          "incremental_evidence": "ATTRIBUTION_ONLY",
+          "strong_holdout_interval": false,
+          "causal_interpretation": false
+        },
+        {
+          "feature": "tenor_30",
+          "feature_group": "contract_context",
+          "feature_value": 0.0,
+          "feature_state_robust_z": "NOT_EVALUATED",
+          "attribution": 0.002277175194752697,
+          "attribution_method": "exact_linear_SHAP",
+          "incremental_evidence": "ATTRIBUTION_ONLY",
+          "strong_holdout_interval": false,
+          "causal_interpretation": false
+        },
+        {
+          "feature": "deep_tail_variance_share_80_change_1",
+          "feature_group": "option_surface",
+          "feature_value": -0.007558377722550927,
+          "feature_state_robust_z": -0.892514847347854,
+          "attribution": 0.002144231531402284,
+          "attribution_method": "exact_linear_SHAP",
+          "incremental_evidence": "PROVISIONAL_LOFO_WITH_FIXED_PERIOD_POINT_REPLICATION",
+          "strong_holdout_interval": false,
+          "causal_interpretation": false
+        },
+        {
+          "feature": "deep_tail_variance_share_80_change_3",
+          "feature_group": "option_surface",
+          "feature_value": -0.017074906633491926,
+          "feature_state_robust_z": -1.6275401723797238,
+          "attribution": 0.001959006081145418,
+          "attribution_method": "exact_linear_SHAP",
+          "incremental_evidence": "ATTRIBUTION_ONLY",
+          "strong_holdout_interval": false,
+          "causal_interpretation": false
+        },
+        {
+          "feature": "tenor_60",
+          "feature_group": "contract_context",
+          "feature_value": 0.0,
+          "feature_state_robust_z": "NOT_EVALUATED",
+          "attribution": 0.0018247442609981644,
+          "attribution_method": "exact_linear_SHAP",
+          "incremental_evidence": "ATTRIBUTION_ONLY",
+          "strong_holdout_interval": false,
+          "causal_interpretation": false
+        }
+      ],
+      "prediction_reconciliation": {
+        "expected_change": 0.011411507606826935,
+        "displayed_feature_attribution_sum": 0.012029860944421019,
+        "base_and_unshown_feature_remainder": -0.0006183533375940832,
+        "reconstructed_expected_change": 0.011411507606826935,
+        "displayed_features": 6,
+        "available_features": 6,
+        "interpretation": "The remainder contains the model base value and any feature contributions omitted from the displayed top-eight list."
+      },
+      "interpretation": "SHAP decomposes this fitted prediction; LOFO measures incremental predictive evidence; neither establishes causality. All surviving driver pairs remain provisional."
+    },
+    "causality_assessment": {
+      "status": "NOT_ESTABLISHED",
+      "reason": "forecast attribution and LOFO evidence are predictive diagnostics; they do not identify a causal transmission mechanism"
+    },
+    "independent_rv_context": {
+      "evaluation_status": "NOT_EVALUATED",
+      "reason": "the weekly RV snapshot is a later, separate lens and is not used to confirm this ML row"
+    },
+    "gate_assessment": [
+      {
+        "gate": "configured_decision_evidence",
+        "status": "PASS",
+        "evidence": "configured predictive, benchmark, confirmation and robustness gates"
+      },
+      {
+        "gate": "natural_economic_benchmark",
+        "status": "PASS",
+        "evidence": "pit_asset_tenor_level_mean"
+      },
+      {
+        "gate": "provisional_feature_evidence",
+        "status": "PASS",
+        "evidence": "attribution is non-causal; driver evidence remains provisional"
+      },
+      {
+        "gate": "input_quality",
+        "status": "PASS",
+        "evidence": "quality=0.93 versus 0.25"
+      },
+      {
+        "gate": "measurement_coverage_sensitivity",
+        "status": "FAIL",
+        "evidence": "PROVISIONAL_COVERAGE_SENSITIVE; stable-coverage fixed-confirmation edge=-8.579353096587916e-05, CI low=-0.0014588684031110841"
+      },
+      {
+        "gate": "forecast_freshness",
+        "status": "NOT_EVALUATED",
+        "evidence": "not reached after measurement_coverage_sensitivity failed"
+      },
+      {
+        "gate": "signal_publication_timestamp",
+        "status": "NOT_EVALUATED",
+        "evidence": "not reached after measurement_coverage_sensitivity failed"
+      },
+      {
+        "gate": "listed_contract_mapping",
+        "status": "NOT_EVALUATED",
+        "evidence": "not reached after measurement_coverage_sensitivity failed"
+      },
+      {
+        "gate": "post_signal_quotes_and_liquidity",
+        "status": "NOT_EVALUATED",
+        "evidence": "not reached after measurement_coverage_sensitivity failed"
+      },
+      {
+        "gate": "fees_and_cost_limits",
+        "status": "NOT_EVALUATED",
+        "evidence": "not reached after measurement_coverage_sensitivity failed"
+      },
+      {
+        "gate": "greek_limits",
+        "status": "NOT_EVALUATED",
+        "evidence": "not reached after measurement_coverage_sensitivity failed"
+      },
+      {
+        "gate": "static_expiry_payoff_cap",
+        "status": "NOT_EVALUATED",
+        "evidence": "not reached after measurement_coverage_sensitivity failed"
+      },
+      {
+        "gate": "scenario_loss_limit",
+        "status": "NOT_EVALUATED",
+        "evidence": "not reached after measurement_coverage_sensitivity failed"
+      }
+    ],
+    "first_failed_gate": "measurement_coverage_sensitivity",
+    "blockers": [
+      "measurement_coverage_sensitivity: PROVISIONAL_COVERAGE_SENSITIVE; stable-coverage fixed-confirmation edge=-8.579353096587916e-05, CI low=-0.0014588684031110841"
+    ],
+    "listed_structure": {
+      "evaluation_status": "NOT_EVALUATED",
+      "reason": "not reached after measurement_coverage_sensitivity failed"
+    },
+    "contract_conventions": {
+      "evaluation_status": "NOT_EVALUATED",
+      "reason": "not reached after measurement_coverage_sensitivity failed"
+    },
+    "quotes_and_liquidity": {
+      "evaluation_status": "NOT_EVALUATED",
+      "reason": "not reached after measurement_coverage_sensitivity failed"
+    },
+    "costs": {
+      "evaluation_status": "NOT_EVALUATED",
+      "reason": "not reached after measurement_coverage_sensitivity failed"
+    },
+    "greeks": {
+      "evaluation_status": "NOT_EVALUATED",
+      "reason": "not reached after measurement_coverage_sensitivity failed"
+    },
+    "scenarios": {
+      "evaluation_status": "NOT_EVALUATED",
+      "reason": "not reached after measurement_coverage_sensitivity failed"
+    },
+    "limits": {
+      "evaluation_status": "NOT_EVALUATED",
+      "reason": "not reached after measurement_coverage_sensitivity failed"
+    },
+    "rejected_alternatives": [
+      {
+        "alternative": "residual-skew repricing family",
+        "assessment_status": "NO_TRADE",
+        "first_failed_gate": "natural_economic_benchmark",
+        "reason": "4 configured residual-skew specifications fail the post-hoc natural-benchmark sensitivity in Development"
+      },
+      {
+        "alternative": "ATM / put-wing curvature repricing family",
+        "assessment_status": "NO_TRADE",
+        "first_failed_gate": "configured_decision_evidence",
+        "reason": "0 curvature specifications pass the configured decision-model gate"
+      }
+    ],
+    "next_action": "Resolve measurement_coverage_sensitivity before any later trade gate is evaluated."
+  },
+  {
+    "card_id": "ML-2026-07-14-02",
+    "lens_origin": "DAILY_ML_FORECAST",
+    "assessment_scope": "FEATURE_BASED_TRADE_CANDIDATE_NOT_STRATEGY_BACKTEST",
+    "assessment_status": "NO_TRADE",
+    "analysis_date": "2026-07-14",
+    "expected_latest_session": "2026-07-17",
+    "stored_expected_latest_session": "2026-07-17",
+    "staleness_business_days_at_assessment": 3,
+    "forecast_id": "deep_tail_80_share_repricing_1D_LO_90D_trader_ridge",
+    "selection_evidence": {
+      "origin": "DAILY_ML_FORECAST",
+      "selection_rule": "configured_decision_evidence -> natural_benchmark_pass -> live_driver_eligible -> current_trigger -> confidence_score",
+      "selection_rank": 2,
+      "ranking_inputs": {
+        "natural_benchmark_pass": true,
+        "live_driver_eligible": true,
+        "current_trigger": true,
+        "confidence_score": 0.21550345432982038
+      },
+      "weekly_rv_zscore_used_for_selection": false,
+      "historical_execution_drill_used_for_selection": false
+    },
+    "candidate_question": "Will the observed sub-80% downside-tail variance share revert toward its recent norm over the forecast horizon?",
+    "market_hypothesis": "The fitted relationship is mean-reverting, not momentum: unusually low tail shares and recent declines have historically preceded a rebound. The measure is relative, so a forecast increase does not by itself say whether the far-put numerator rises or the body denominator falls.",
+    "structure_hypothesis": "First decompose forecast tail-share change into far-put and body variance. Only if absolute wing repricing supports the view should a vega-scaled downside-wing-versus-body package be mapped to listed strikes and checked against live quotes.",
+    "forecast_evidence": {
+      "target": "deep_tail_80_share_repricing",
+      "display_name": "sub-80% forward tail-variance share",
+      "asset": "LO",
+      "tenor_dte": 90,
+      "horizon_sessions": 1,
+      "champion_model": "trader_ridge",
+      "benchmark_model": "zero_change",
+      "forecast_direction": "UP",
+      "current_value": 0.03823297908768743,
+      "expected_change": 0.0073848396911643755,
+      "interval_low": -0.005674590250166784,
+      "interval_high": 0.02088154029576142,
+      "directional_probability": 0.7925392670157068,
+      "probability_interpretation": "empirical probability of target direction, not probability of profit",
+      "natural_benchmark": "pit_asset_tenor_level_mean",
+      "natural_benchmark_sensitivity": "PASS",
+      "forecast_status": "STALE_DECISION_SIGNAL"
+    },
+    "feature_evidence": {
+      "attributions": [
+        {
+          "feature": "target_current_value",
+          "feature_group": "target_history",
+          "feature_value": 0.03823297908768743,
+          "feature_state_robust_z": -2.53155391173069,
+          "attribution": 0.0031462318314635068,
+          "attribution_method": "exact_linear_SHAP",
+          "incremental_evidence": "PROVISIONAL_LOFO_WITH_FIXED_PERIOD_POINT_REPLICATION",
+          "strong_holdout_interval": false,
+          "causal_interpretation": false
+        },
+        {
+          "feature": "deep_tail_variance_share_80_change_3",
+          "feature_group": "option_surface",
+          "feature_value": -0.017074906633491926,
+          "feature_state_robust_z": -1.6275401723797238,
+          "attribution": 0.0030466626514825223,
+          "attribution_method": "exact_linear_SHAP",
+          "incremental_evidence": "ATTRIBUTION_ONLY",
+          "strong_holdout_interval": false,
+          "causal_interpretation": false
+        },
+        {
+          "feature": "asset_is_gas",
+          "feature_group": "contract_context",
+          "feature_value": 0.0,
+          "feature_state_robust_z": "NOT_EVALUATED",
+          "attribution": -0.0013420427619774502,
+          "attribution_method": "exact_linear_SHAP",
+          "incremental_evidence": "ATTRIBUTION_ONLY",
+          "strong_holdout_interval": false,
+          "causal_interpretation": false
+        },
+        {
+          "feature": "deep_tail_variance_share_80_change_1",
+          "feature_group": "option_surface",
+          "feature_value": -0.007558377722550927,
+          "feature_state_robust_z": -0.892514847347854,
+          "attribution": 0.0012552229196488491,
+          "attribution_method": "exact_linear_SHAP",
+          "incremental_evidence": "ATTRIBUTION_ONLY",
+          "strong_holdout_interval": false,
+          "causal_interpretation": false
+        },
+        {
+          "feature": "tenor_30",
+          "feature_group": "contract_context",
+          "feature_value": 0.0,
+          "feature_state_robust_z": "NOT_EVALUATED",
+          "attribution": 0.0008696759620992648,
+          "attribution_method": "exact_linear_SHAP",
+          "incremental_evidence": "ATTRIBUTION_ONLY",
+          "strong_holdout_interval": false,
+          "causal_interpretation": false
+        },
+        {
+          "feature": "tenor_60",
+          "feature_group": "contract_context",
+          "feature_value": 0.0,
+          "feature_state_robust_z": "NOT_EVALUATED",
+          "attribution": 0.0006963715090470037,
+          "attribution_method": "exact_linear_SHAP",
+          "incremental_evidence": "ATTRIBUTION_ONLY",
+          "strong_holdout_interval": false,
+          "causal_interpretation": false
+        }
+      ],
+      "prediction_reconciliation": {
+        "expected_change": 0.0073848396911643755,
+        "displayed_feature_attribution_sum": 0.007672122111763697,
+        "base_and_unshown_feature_remainder": -0.0002872824205993217,
+        "reconstructed_expected_change": 0.0073848396911643755,
+        "displayed_features": 6,
+        "available_features": 6,
+        "interpretation": "The remainder contains the model base value and any feature contributions omitted from the displayed top-eight list."
+      },
+      "interpretation": "SHAP decomposes this fitted prediction; LOFO measures incremental predictive evidence; neither establishes causality. All surviving driver pairs remain provisional."
+    },
+    "causality_assessment": {
+      "status": "NOT_ESTABLISHED",
+      "reason": "forecast attribution and LOFO evidence are predictive diagnostics; they do not identify a causal transmission mechanism"
+    },
+    "independent_rv_context": {
+      "evaluation_status": "NOT_EVALUATED",
+      "reason": "the weekly RV snapshot is a later, separate lens and is not used to confirm this ML row"
+    },
+    "gate_assessment": [
+      {
+        "gate": "configured_decision_evidence",
+        "status": "PASS",
+        "evidence": "configured predictive, benchmark, confirmation and robustness gates"
+      },
+      {
+        "gate": "natural_economic_benchmark",
+        "status": "PASS",
+        "evidence": "pit_asset_tenor_level_mean"
+      },
+      {
+        "gate": "provisional_feature_evidence",
+        "status": "PASS",
+        "evidence": "attribution is non-causal; driver evidence remains provisional"
+      },
+      {
+        "gate": "input_quality",
+        "status": "PASS",
+        "evidence": "quality=0.93 versus 0.25"
+      },
+      {
+        "gate": "measurement_coverage_sensitivity",
+        "status": "FAIL",
+        "evidence": "PROVISIONAL_COVERAGE_SENSITIVE; stable-coverage fixed-confirmation edge=0.0003230626422069166, CI low=-0.0003420755005764881"
+      },
+      {
+        "gate": "forecast_freshness",
+        "status": "NOT_EVALUATED",
+        "evidence": "not reached after measurement_coverage_sensitivity failed"
+      },
+      {
+        "gate": "signal_publication_timestamp",
+        "status": "NOT_EVALUATED",
+        "evidence": "not reached after measurement_coverage_sensitivity failed"
+      },
+      {
+        "gate": "listed_contract_mapping",
+        "status": "NOT_EVALUATED",
+        "evidence": "not reached after measurement_coverage_sensitivity failed"
+      },
+      {
+        "gate": "post_signal_quotes_and_liquidity",
+        "status": "NOT_EVALUATED",
+        "evidence": "not reached after measurement_coverage_sensitivity failed"
+      },
+      {
+        "gate": "fees_and_cost_limits",
+        "status": "NOT_EVALUATED",
+        "evidence": "not reached after measurement_coverage_sensitivity failed"
+      },
+      {
+        "gate": "greek_limits",
+        "status": "NOT_EVALUATED",
+        "evidence": "not reached after measurement_coverage_sensitivity failed"
+      },
+      {
+        "gate": "static_expiry_payoff_cap",
+        "status": "NOT_EVALUATED",
+        "evidence": "not reached after measurement_coverage_sensitivity failed"
+      },
+      {
+        "gate": "scenario_loss_limit",
+        "status": "NOT_EVALUATED",
+        "evidence": "not reached after measurement_coverage_sensitivity failed"
+      }
+    ],
+    "first_failed_gate": "measurement_coverage_sensitivity",
+    "blockers": [
+      "measurement_coverage_sensitivity: PROVISIONAL_COVERAGE_SENSITIVE; stable-coverage fixed-confirmation edge=0.0003230626422069166, CI low=-0.0003420755005764881"
+    ],
+    "listed_structure": {
+      "evaluation_status": "NOT_EVALUATED",
+      "reason": "not reached after measurement_coverage_sensitivity failed"
+    },
+    "contract_conventions": {
+      "evaluation_status": "NOT_EVALUATED",
+      "reason": "not reached after measurement_coverage_sensitivity failed"
+    },
+    "quotes_and_liquidity": {
+      "evaluation_status": "NOT_EVALUATED",
+      "reason": "not reached after measurement_coverage_sensitivity failed"
+    },
+    "costs": {
+      "evaluation_status": "NOT_EVALUATED",
+      "reason": "not reached after measurement_coverage_sensitivity failed"
+    },
+    "greeks": {
+      "evaluation_status": "NOT_EVALUATED",
+      "reason": "not reached after measurement_coverage_sensitivity failed"
+    },
+    "scenarios": {
+      "evaluation_status": "NOT_EVALUATED",
+      "reason": "not reached after measurement_coverage_sensitivity failed"
+    },
+    "limits": {
+      "evaluation_status": "NOT_EVALUATED",
+      "reason": "not reached after measurement_coverage_sensitivity failed"
+    },
+    "rejected_alternatives": [
+      {
+        "alternative": "residual-skew repricing family",
+        "assessment_status": "NO_TRADE",
+        "first_failed_gate": "natural_economic_benchmark",
+        "reason": "4 configured residual-skew specifications fail the post-hoc natural-benchmark sensitivity in Development"
+      },
+      {
+        "alternative": "ATM / put-wing curvature repricing family",
+        "assessment_status": "NO_TRADE",
+        "first_failed_gate": "configured_decision_evidence",
+        "reason": "0 curvature specifications pass the configured decision-model gate"
+      }
+    ],
+    "next_action": "Resolve measurement_coverage_sensitivity before any later trade gate is evaluated."
+  },
+  {
+    "card_id": "ML-2026-07-14-03",
+    "lens_origin": "DAILY_ML_FORECAST",
+    "assessment_scope": "FEATURE_BASED_TRADE_CANDIDATE_NOT_STRATEGY_BACKTEST",
+    "assessment_status": "NO_TRADE",
+    "analysis_date": "2026-07-14",
+    "expected_latest_session": "2026-07-17",
+    "stored_expected_latest_session": "2026-07-17",
+    "staleness_business_days_at_assessment": 3,
+    "forecast_id": "deep_tail_80_share_repricing_5D_LO_90D_trader_ridge",
+    "selection_evidence": {
+      "origin": "DAILY_ML_FORECAST",
+      "selection_rule": "configured_decision_evidence -> natural_benchmark_pass -> live_driver_eligible -> current_trigger -> confidence_score",
+      "selection_rank": 3,
+      "ranking_inputs": {
+        "natural_benchmark_pass": true,
+        "live_driver_eligible": true,
+        "current_trigger": true,
+        "confidence_score": 0.20547364251889913
+      },
+      "weekly_rv_zscore_used_for_selection": false,
+      "historical_execution_drill_used_for_selection": false
+    },
+    "candidate_question": "Will the observed sub-80% downside-tail variance share revert toward its recent norm over the forecast horizon?",
+    "market_hypothesis": "The fitted relationship is mean-reverting, not momentum: unusually low tail shares and recent declines have historically preceded a rebound. The measure is relative, so a forecast increase does not by itself say whether the far-put numerator rises or the body denominator falls.",
+    "structure_hypothesis": "First decompose forecast tail-share change into far-put and body variance. Only if absolute wing repricing supports the view should a vega-scaled downside-wing-versus-body package be mapped to listed strikes and checked against live quotes.",
+    "forecast_evidence": {
+      "target": "deep_tail_80_share_repricing",
+      "display_name": "sub-80% forward tail-variance share",
+      "asset": "LO",
+      "tenor_dte": 90,
+      "horizon_sessions": 5,
+      "champion_model": "trader_ridge",
+      "benchmark_model": "zero_change",
+      "forecast_direction": "UP",
+      "current_value": 0.03823297908768743,
+      "expected_change": 0.01159296253223275,
+      "interval_low": -0.008380840735777845,
+      "interval_high": 0.029742958960844248,
+      "directional_probability": 0.7665726375176305,
+      "probability_interpretation": "empirical probability of target direction, not probability of profit",
+      "natural_benchmark": "pit_asset_tenor_level_mean",
+      "natural_benchmark_sensitivity": "PASS",
+      "forecast_status": "STALE_DECISION_SIGNAL"
+    },
+    "feature_evidence": {
+      "attributions": [
+        {
+          "feature": "target_current_value",
+          "feature_group": "target_history",
+          "feature_value": 0.03823297908768743,
+          "feature_state_robust_z": -2.53155391173069,
+          "attribution": 0.008876349913136804,
+          "attribution_method": "exact_linear_SHAP",
+          "incremental_evidence": "PROVISIONAL_LOFO_WITH_FIXED_PERIOD_POINT_REPLICATION",
+          "strong_holdout_interval": false,
+          "causal_interpretation": false
+        },
+        {
+          "feature": "asset_is_gas",
+          "feature_group": "contract_context",
+          "feature_value": 0.0,
+          "feature_state_robust_z": "NOT_EVALUATED",
+          "attribution": -0.0036385064016178715,
+          "attribution_method": "exact_linear_SHAP",
+          "incremental_evidence": "ATTRIBUTION_ONLY",
+          "strong_holdout_interval": false,
+          "causal_interpretation": false
+        },
+        {
+          "feature": "tenor_30",
+          "feature_group": "contract_context",
+          "feature_value": 0.0,
+          "feature_state_robust_z": "NOT_EVALUATED",
+          "attribution": 0.002263170745148313,
+          "attribution_method": "exact_linear_SHAP",
+          "incremental_evidence": "ATTRIBUTION_ONLY",
+          "strong_holdout_interval": false,
+          "causal_interpretation": false
+        },
+        {
+          "feature": "tenor_60",
+          "feature_group": "contract_context",
+          "feature_value": 0.0,
+          "feature_state_robust_z": "NOT_EVALUATED",
+          "attribution": 0.001767419842295984,
+          "attribution_method": "exact_linear_SHAP",
+          "incremental_evidence": "ATTRIBUTION_ONLY",
+          "strong_holdout_interval": false,
+          "causal_interpretation": false
+        },
+        {
+          "feature": "deep_tail_variance_share_80_change_1",
+          "feature_group": "option_surface",
+          "feature_value": -0.007558377722550927,
+          "feature_state_robust_z": -0.892514847347854,
+          "attribution": 0.001635048983652359,
+          "attribution_method": "exact_linear_SHAP",
+          "incremental_evidence": "ATTRIBUTION_ONLY",
+          "strong_holdout_interval": false,
+          "causal_interpretation": false
+        },
+        {
+          "feature": "deep_tail_variance_share_80_change_3",
+          "feature_group": "option_surface",
+          "feature_value": -0.017074906633491926,
+          "feature_state_robust_z": -1.6275401723797238,
+          "attribution": 0.0016324422675694716,
+          "attribution_method": "exact_linear_SHAP",
+          "incremental_evidence": "ATTRIBUTION_ONLY",
+          "strong_holdout_interval": false,
+          "causal_interpretation": false
+        }
+      ],
+      "prediction_reconciliation": {
+        "expected_change": 0.01159296253223275,
+        "displayed_feature_attribution_sum": 0.01253592535018506,
+        "base_and_unshown_feature_remainder": -0.0009429628179523104,
+        "reconstructed_expected_change": 0.01159296253223275,
+        "displayed_features": 6,
+        "available_features": 6,
+        "interpretation": "The remainder contains the model base value and any feature contributions omitted from the displayed top-eight list."
+      },
+      "interpretation": "SHAP decomposes this fitted prediction; LOFO measures incremental predictive evidence; neither establishes causality. All surviving driver pairs remain provisional."
+    },
+    "causality_assessment": {
+      "status": "NOT_ESTABLISHED",
+      "reason": "forecast attribution and LOFO evidence are predictive diagnostics; they do not identify a causal transmission mechanism"
+    },
+    "independent_rv_context": {
+      "evaluation_status": "NOT_EVALUATED",
+      "reason": "the weekly RV snapshot is a later, separate lens and is not used to confirm this ML row"
+    },
+    "gate_assessment": [
+      {
+        "gate": "configured_decision_evidence",
+        "status": "PASS",
+        "evidence": "configured predictive, benchmark, confirmation and robustness gates"
+      },
+      {
+        "gate": "natural_economic_benchmark",
+        "status": "PASS",
+        "evidence": "pit_asset_tenor_level_mean"
+      },
+      {
+        "gate": "provisional_feature_evidence",
+        "status": "PASS",
+        "evidence": "attribution is non-causal; driver evidence remains provisional"
+      },
+      {
+        "gate": "input_quality",
+        "status": "PASS",
+        "evidence": "quality=0.93 versus 0.25"
+      },
+      {
+        "gate": "measurement_coverage_sensitivity",
+        "status": "FAIL",
+        "evidence": "PROVISIONAL_COVERAGE_SENSITIVE; stable-coverage fixed-confirmation edge=0.0004579900359478165, CI low=-0.0007102631004607045"
+      },
+      {
+        "gate": "forecast_freshness",
+        "status": "NOT_EVALUATED",
+        "evidence": "not reached after measurement_coverage_sensitivity failed"
+      },
+      {
+        "gate": "signal_publication_timestamp",
+        "status": "NOT_EVALUATED",
+        "evidence": "not reached after measurement_coverage_sensitivity failed"
+      },
+      {
+        "gate": "listed_contract_mapping",
+        "status": "NOT_EVALUATED",
+        "evidence": "not reached after measurement_coverage_sensitivity failed"
+      },
+      {
+        "gate": "post_signal_quotes_and_liquidity",
+        "status": "NOT_EVALUATED",
+        "evidence": "not reached after measurement_coverage_sensitivity failed"
+      },
+      {
+        "gate": "fees_and_cost_limits",
+        "status": "NOT_EVALUATED",
+        "evidence": "not reached after measurement_coverage_sensitivity failed"
+      },
+      {
+        "gate": "greek_limits",
+        "status": "NOT_EVALUATED",
+        "evidence": "not reached after measurement_coverage_sensitivity failed"
+      },
+      {
+        "gate": "static_expiry_payoff_cap",
+        "status": "NOT_EVALUATED",
+        "evidence": "not reached after measurement_coverage_sensitivity failed"
+      },
+      {
+        "gate": "scenario_loss_limit",
+        "status": "NOT_EVALUATED",
+        "evidence": "not reached after measurement_coverage_sensitivity failed"
+      }
+    ],
+    "first_failed_gate": "measurement_coverage_sensitivity",
+    "blockers": [
+      "measurement_coverage_sensitivity: PROVISIONAL_COVERAGE_SENSITIVE; stable-coverage fixed-confirmation edge=0.0004579900359478165, CI low=-0.0007102631004607045"
+    ],
+    "listed_structure": {
+      "evaluation_status": "NOT_EVALUATED",
+      "reason": "not reached after measurement_coverage_sensitivity failed"
+    },
+    "contract_conventions": {
+      "evaluation_status": "NOT_EVALUATED",
+      "reason": "not reached after measurement_coverage_sensitivity failed"
+    },
+    "quotes_and_liquidity": {
+      "evaluation_status": "NOT_EVALUATED",
+      "reason": "not reached after measurement_coverage_sensitivity failed"
+    },
+    "costs": {
+      "evaluation_status": "NOT_EVALUATED",
+      "reason": "not reached after measurement_coverage_sensitivity failed"
+    },
+    "greeks": {
+      "evaluation_status": "NOT_EVALUATED",
+      "reason": "not reached after measurement_coverage_sensitivity failed"
+    },
+    "scenarios": {
+      "evaluation_status": "NOT_EVALUATED",
+      "reason": "not reached after measurement_coverage_sensitivity failed"
+    },
+    "limits": {
+      "evaluation_status": "NOT_EVALUATED",
+      "reason": "not reached after measurement_coverage_sensitivity failed"
+    },
+    "rejected_alternatives": [
+      {
+        "alternative": "residual-skew repricing family",
+        "assessment_status": "NO_TRADE",
+        "first_failed_gate": "natural_economic_benchmark",
+        "reason": "4 configured residual-skew specifications fail the post-hoc natural-benchmark sensitivity in Development"
+      },
+      {
+        "alternative": "ATM / put-wing curvature repricing family",
+        "assessment_status": "NO_TRADE",
+        "first_failed_gate": "configured_decision_evidence",
+        "reason": "0 curvature specifications pass the configured decision-model gate"
+      }
+    ],
+    "next_action": "Resolve measurement_coverage_sensitivity before any later trade gate is evaluated."
+  }
+]

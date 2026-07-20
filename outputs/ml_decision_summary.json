@@ -1,0 +1,37 @@
+{
+  "databento_requests": 0,
+  "candidate_models": [
+    "xgboost",
+    "trader_ridge",
+    "elastic_net",
+    "historical_mean",
+    "zero_change"
+  ],
+  "candidate_prediction_rows": 441335,
+  "candidate_model_specifications": 525,
+  "decision_specifications": 105,
+  "decision_model_eligible": 9,
+  "natural_benchmark_audited": 9,
+  "natural_benchmark_sensitivity_passes": 5,
+  "natural_benchmark_sensitivity_failures": 4,
+  "natural_benchmark_unavailable": 0,
+  "cluster_robust_specifications": 21,
+  "incremental_edge_confirmed": 15,
+  "broad_feature_set_justified": 7,
+  "champion_models": {
+    "trader_ridge": 77,
+    "xgboost": 27,
+    "elastic_net": 1
+  },
+  "eligible_champion_models": {
+    "trader_ridge": 9
+  },
+  "cluster_rows": 1050,
+  "usable_linear_features": 6,
+  "strong_holdout_significant_linear_features": 0,
+  "latest_rows": 72,
+  "live_watch_rows": 0,
+  "stale_signal_rows": 16,
+  "max_latest_additivity_error": 6.938893903907228e-18,
+  "report": "README.md"
+}

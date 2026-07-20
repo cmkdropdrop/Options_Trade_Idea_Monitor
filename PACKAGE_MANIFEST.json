@@ -1,0 +1,536 @@
+{
+  "format_version": 1,
+  "license_boundary": "allowlisted_receiver_snapshot_with_derived_aggregates_without_row_level_market_data",
+  "files": [
+    {
+      "path": ".dockerignore",
+      "bytes": 795,
+      "sha256": "811ab62c3d41351c62274c7185028c280966a0f1c16bc822b6cfc000efb3dd26"
+    },
+    {
+      "path": ".github/workflows/tests.yml",
+      "bytes": 619,
+      "sha256": "9ecc33ea20d7ee6a322b72e6beb3c4c35242585cf9e01a7280fa3a797db6e04c"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 1113,
+      "sha256": "e0ab4a03582ad1b25e887ae03cbb1b0f4bc7c172b271b8a6f686c8b469a10b5c"
+    },
+    {
+      "path": "config/default.yaml",
+      "bytes": 8751,
+      "sha256": "196906524b93930a34defc32ca30e6cabb9e984d361d9bba892c2551b34047b9"
+    },
+    {
+      "path": "dashboard/app.py",
+      "bytes": 113175,
+      "sha256": "2316e11aa3cdcab44793afdc5ec85eae014a72a2b6be7a1c378f67600cf6ffff"
+    },
+    {
+      "path": "data/processed/.gitkeep",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "data/raw/.gitkeep",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "Dockerfile",
+      "bytes": 989,
+      "sha256": "32dc6eaa7fcbe714f838437c70c3a075597f658bb87cb455d016e8d24e168e2a"
+    },
+    {
+      "path": "docs/figures/feature_importance_summary.png",
+      "bytes": 318850,
+      "sha256": "7c39d390c0ef4dbc0c57637df83a2877fcd55a7527d1b928999654c6f7f709b6"
+    },
+    {
+      "path": "docs/figures/trade_idea_ranking.png",
+      "bytes": 312338,
+      "sha256": "0896c60f0d0c97d993f8938a7521ff5ea7f002c049e525d06c5b6b1387be47e1"
+    },
+    {
+      "path": "docs/figures/volatility_surface_fit.png",
+      "bytes": 408863,
+      "sha256": "6abac7e6c7de57a7ba6c666c37b69aa6af30fa14f5811956967bebb204a72e65"
+    },
+    {
+      "path": "outputs/.gitkeep",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "outputs/candidate_feasibility_summary.json",
+      "bytes": 666,
+      "sha256": "f2a284484bfe5fa4dcc389bedd791e4236bf9acdb6870ee8bfd5a9ddce0a74d0"
+    },
+    {
+      "path": "outputs/classic_trade_ideas.csv",
+      "bytes": 128753,
+      "sha256": "339298f281249ba6dab24aef1c078442874d846e7f899ed9305514da06eae6b4"
+    },
+    {
+      "path": "outputs/classic_trade_ideas.json",
+      "bytes": 282420,
+      "sha256": "cbc6aaf95cb0dc8ab631e607315d3b18979d4de3515e5c5fcab5be03fc280fd1"
+    },
+    {
+      "path": "outputs/coverage_sensitivity_audit.json",
+      "bytes": 92872,
+      "sha256": "32bf91bededaa2cfef1cfb8e7a37a2b115efb77c1f315c7959a6c10e0dd44daf"
+    },
+    {
+      "path": "outputs/current_surface_monitor.json",
+      "bytes": 106507,
+      "sha256": "4b084e65b3e5bb8ff6d22fc09a70e7dc7a24afe9e0774ba62cf788904a293a07"
+    },
+    {
+      "path": "outputs/economic_benchmark_audit.json",
+      "bytes": 2814,
+      "sha256": "7dce28844fa6d5e2c5b5dba8d0f03874907c7560fdbf86c2e6b160044f934bfb"
+    },
+    {
+      "path": "outputs/forecast_validation.json",
+      "bytes": 3511,
+      "sha256": "9d7297a4eb90d9188c674c6af4b54e31a225ec4bd2e425a7dca4367011653ef9"
+    },
+    {
+      "path": "outputs/historical_worked_case.json",
+      "bytes": 30712,
+      "sha256": "34f649d35136686fcc3b05869df347e897bfd5c68c894b57b40e70eec885ca5e"
+    },
+    {
+      "path": "outputs/ml_decision_summary.json",
+      "bytes": 1020,
+      "sha256": "2f6aa3a453ad27aff25c4c8af6ae68aed9b0bce913eade421752f7e64fa8386b"
+    },
+    {
+      "path": "outputs/ml_forecast_summary.json",
+      "bytes": 1077,
+      "sha256": "1c05c979f8ae5fef7d4343781ee2a54a3fc1032989db3a7f46eb13284222b663"
+    },
+    {
+      "path": "outputs/signal_build_manifest.json",
+      "bytes": 1103,
+      "sha256": "b049ed87e637cf57fa942dd98ef265375ab0aa4afa95aec6831efe68b8ff61b9"
+    },
+    {
+      "path": "outputs/summary.json",
+      "bytes": 1535,
+      "sha256": "5eeac65d5e6b4c3918fbab691afc2eabf9a3dbe2f63fe64814cc81ba057d6854"
+    },
+    {
+      "path": "outputs/surface_build_manifest.json",
+      "bytes": 49140,
+      "sha256": "58aa30ca8558b1542b808d73e1274ea08c08bd53042f8bb7f3ebde9db0ac5ccb"
+    },
+    {
+      "path": "outputs/trade_cards.json",
+      "bytes": 32937,
+      "sha256": "b5887e5374c37b7852d5761fe812ad88cdde266a02b674d513f07a0039959a34"
+    },
+    {
+      "path": "outputs/trade_idea_validation.json",
+      "bytes": 26633,
+      "sha256": "11c5a2180358a140f366faa7c37f922adfb38b79182df552b60e0f59e02fdd38"
+    },
+    {
+      "path": "outputs/validation.json",
+      "bytes": 2628,
+      "sha256": "db2f3a0da598d5e7545621e3395ac18b1153454fc3d48e7a8f81e7f392c5a137"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 919,
+      "sha256": "a798726ede44b0719d0f399e015fda489e54f2e5df597d180a7392147a89dbad"
+    },
+    {
+      "path": "README.md",
+      "bytes": 22033,
+      "sha256": "217ee6517e599c1754899ab7e4caa54e431e5661999d08b93852ebaf2d6adcb6"
+    },
+    {
+      "path": "requirements-lock.txt",
+      "bytes": 369,
+      "sha256": "2ecc5fa99ebbbcf5ddc5f19e92ff6ebf000ba16e395e687bd6368ffcc53d046f"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 10,
+      "sha256": "9d6d2c2e18451cd8eb86a739cbcb1664e4342ef4ae478266a3c333dd4f73674a"
+    },
+    {
+      "path": "scripts/build_feature_importance_figure.py",
+      "bytes": 13498,
+      "sha256": "01e7d5e68b0f04ae37355868d38810bd845114bd8ab14e11c69ffe0fc3b0ced4"
+    },
+    {
+      "path": "scripts/build_trade_idea_ranking_figure.py",
+      "bytes": 9584,
+      "sha256": "19201d45c021c1e7ff35d439e34486d36b6b71d9265c0c5c0a9c34a1e481871a"
+    },
+    {
+      "path": "scripts/package_work_sample.ps1",
+      "bytes": 1068,
+      "sha256": "3a50cf8e24416ab89d3e4e038145a56ade45fa80c8b723f6bc459f4fd6c5f0a7"
+    },
+    {
+      "path": "scripts/package_work_sample.py",
+      "bytes": 17215,
+      "sha256": "30dc781e13864ea1c0715fb5b924cedd765862854d5c2267ced6675ea8418dc1"
+    },
+    {
+      "path": "scripts/run_demo.ps1",
+      "bytes": 389,
+      "sha256": "906b735410579b771f25cb4261ec8ad5643916a9fb414310a0394825c28626aa"
+    },
+    {
+      "path": "scripts/verify_work_sample_package.py",
+      "bytes": 8582,
+      "sha256": "3c8adefa12c1eccbc93db41aab0f904e7ffa61e5894980aec116ef133fbc541f"
+    },
+    {
+      "path": "src/energy_rv/__init__.py",
+      "bytes": 72,
+      "sha256": "3eb2a83604800b8b451e7b31434677bcb19db69674b6765022a600ce9db5fcfa"
+    },
+    {
+      "path": "src/energy_rv/__main__.py",
+      "bytes": 30,
+      "sha256": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279"
+    },
+    {
+      "path": "src/energy_rv/classic_trades.py",
+      "bytes": 14111,
+      "sha256": "561fa03da6a7f444a8ed6a7459ece7406f8de6a4d759efc34e6f961e44c86598"
+    },
+    {
+      "path": "src/energy_rv/cli.py",
+      "bytes": 35857,
+      "sha256": "4b18ba954de2bafa1d20ef60faca6602ca65e9f2d16a0373e6cdd2833f6125e7"
+    },
+    {
+      "path": "src/energy_rv/config.py",
+      "bytes": 2485,
+      "sha256": "bcbb47bbaab534fb21877bc46d06cd162518fa3f9c5c92091eb2c0886423cf85"
+    },
+    {
+      "path": "src/energy_rv/coverage_audit.py",
+      "bytes": 41106,
+      "sha256": "99d0152680ea3b2f1d0cb89b5593a4700f001fcec948b0da368981006fb2003f"
+    },
+    {
+      "path": "src/energy_rv/data.py",
+      "bytes": 29851,
+      "sha256": "f22a91c525e0a3ee3d820d4df588a587f70cbab5c7b6659e5e504d7e39117436"
+    },
+    {
+      "path": "src/energy_rv/decision.py",
+      "bytes": 93911,
+      "sha256": "d93ec9474c34693282c5c00fa4ab76152f4789be5b529108df6c323d68ce76b7"
+    },
+    {
+      "path": "src/energy_rv/economic_benchmarks.py",
+      "bytes": 9636,
+      "sha256": "176a5553abfe6aa85e41117079066dd0e09ba8d96271f9f94bd5a8c7034eef39"
+    },
+    {
+      "path": "src/energy_rv/feature_story.py",
+      "bytes": 10230,
+      "sha256": "770541f63ec1d336259ac147a107dd0ac40c1d7a9c636bdee9cbb3579ab2b226"
+    },
+    {
+      "path": "src/energy_rv/forecast.py",
+      "bytes": 111340,
+      "sha256": "9a2b7b8c7cff8cbc5c902327a1cef096d2082cfe8d1dc67fda1736b8e481e02b"
+    },
+    {
+      "path": "src/energy_rv/models.py",
+      "bytes": 754,
+      "sha256": "c74bfaab8a94ee3c12aad4261978f8a18869839a44bbead6ed556a9d20a07a3a"
+    },
+    {
+      "path": "src/energy_rv/presentation.py",
+      "bytes": 10564,
+      "sha256": "f447f779b15e0a0380860fdaf4e1118f94102095243961dbffac3722f3dbf1cb"
+    },
+    {
+      "path": "src/energy_rv/pricing.py",
+      "bytes": 7508,
+      "sha256": "1e6ec36e433b3c2784086dbc9e3af6dca850181995976af44cb014b0084466be"
+    },
+    {
+      "path": "src/energy_rv/provenance.py",
+      "bytes": 3853,
+      "sha256": "84ced6f2676ef065c3d18e1c022e9cb32fb35bd4817d34143055c7645e6954d6"
+    },
+    {
+      "path": "src/energy_rv/publication.py",
+      "bytes": 20006,
+      "sha256": "bdff55e59a986cdafc1c92377214150a140d2c3b87ade431dd40cd53f3c7a1d8"
+    },
+    {
+      "path": "src/energy_rv/reporting.py",
+      "bytes": 55825,
+      "sha256": "496c2f2d74ea1327d7bad9d10d6d8cef7c14ad5fa1d62e5e357dcd90e5a812d3"
+    },
+    {
+      "path": "src/energy_rv/signals.py",
+      "bytes": 18828,
+      "sha256": "7d7b4fd8716d23a1870fffa113ad8d349dbda254df1ac21d33f64bebfc210925"
+    },
+    {
+      "path": "src/energy_rv/surface.py",
+      "bytes": 24790,
+      "sha256": "c79b7eadb86bbb10e47f2feb3666cd6b031d7e5b3bdf61202a708fb2b1ab97ff"
+    },
+    {
+      "path": "src/energy_rv/trade_idea_data.py",
+      "bytes": 25988,
+      "sha256": "8f039bc79d45b022ceabfbb832d2edb354192c5ed05992c92ab03dbce9275495"
+    },
+    {
+      "path": "src/energy_rv/trade_idea_evidence.py",
+      "bytes": 16438,
+      "sha256": "0a802068203722cc6816842bbab44091a903e6796e0c3b786d65a87a9c837877"
+    },
+    {
+      "path": "src/energy_rv/trade_idea_feature_sets.py",
+      "bytes": 4110,
+      "sha256": "2bd58620f66ff30586b93655c3dcb89181608c2584a1857326d6b94637eec76c"
+    },
+    {
+      "path": "src/energy_rv/trade_idea_interactions.py",
+      "bytes": 17870,
+      "sha256": "e59abfd62dc6f8e95e65fbc0dd2de9f306037c5a0036a98166efc250f28c8976"
+    },
+    {
+      "path": "src/energy_rv/trade_idea_model.py",
+      "bytes": 40694,
+      "sha256": "99ba6ca440cb578d826ff41a729028725129d193f29a310bbe2884ad27252da3"
+    },
+    {
+      "path": "src/energy_rv/trade_idea_pipeline.py",
+      "bytes": 55874,
+      "sha256": "0d6a2a0c3d1ca9135b3eef60ec5d059d7787fc9c8f14bc356f38b1ddf79586f2"
+    },
+    {
+      "path": "src/energy_rv/trade_idea_publication.py",
+      "bytes": 20231,
+      "sha256": "58a811603bb6ce395db89c04eec03f149c1c5f8286b5502acff407c2262187ed"
+    },
+    {
+      "path": "src/energy_rv/trade_idea_ranking.py",
+      "bytes": 29153,
+      "sha256": "0100db38338f0ff4c59d300d955e8f6d6d60fcea886f1570c33157bcf152a318"
+    },
+    {
+      "path": "src/energy_rv/trade_idea_report.py",
+      "bytes": 53261,
+      "sha256": "6ceade674f8dbbe7064d88aa1df25ee669b24e94ae58d164a88b1a3ed3799085"
+    },
+    {
+      "path": "src/energy_rv/trade_idea_surface.py",
+      "bytes": 5988,
+      "sha256": "bf28947001f885812a4d528c66de3b01dc28fcf50018aa2da8eec0f085faf6dc"
+    },
+    {
+      "path": "src/energy_rv/trade_idea_surface_fit.py",
+      "bytes": 23214,
+      "sha256": "41ced2039fe0bd13489bd76dedf95d13b00f57df2a2a6112a8fd324a4d1ea69b"
+    },
+    {
+      "path": "src/energy_rv/trade_idea_targets.py",
+      "bytes": 8140,
+      "sha256": "9e8c5f564154884ffd9b46f6bad36246dffa151b4cb47c7d79fa176b6ca760b1"
+    },
+    {
+      "path": "src/energy_rv/trade_labels.py",
+      "bytes": 28863,
+      "sha256": "86997fadd90d43c46f9fb732d248734586d05e609fd5144ece9b088fa829e074"
+    },
+    {
+      "path": "src/energy_rv/trades.py",
+      "bytes": 157198,
+      "sha256": "35b0a8720bfef12eedd53fd94bd58792d14aa8dfdbc98e1325931d8566a78fd0"
+    },
+    {
+      "path": "src/energy_rv/validation.py",
+      "bytes": 46900,
+      "sha256": "453fd4c475dd1d0347dfe99616d8cd6497e4fd628a7018144dcb0ca22b3f908b"
+    },
+    {
+      "path": "tests/test_classic_trades.py",
+      "bytes": 4935,
+      "sha256": "5b99d0e46b58a52c686897377439a42bfca8815c60bd38356e095a283e965cad"
+    },
+    {
+      "path": "tests/test_config.py",
+      "bytes": 1116,
+      "sha256": "e9f2bc95f90053d9ce59866267811d3ec34f53679e68e9f56df0a4be0f730510"
+    },
+    {
+      "path": "tests/test_coverage_audit.py",
+      "bytes": 8473,
+      "sha256": "e192d12fd56a090683d77c89a7572016c70a230204e029730d925a9870ff0662"
+    },
+    {
+      "path": "tests/test_dashboard.py",
+      "bytes": 30043,
+      "sha256": "071c3c92d6e0e36dfa228f33a4ae476fda93ed306435f99c903c76b22409faac"
+    },
+    {
+      "path": "tests/test_decision.py",
+      "bytes": 12039,
+      "sha256": "a6226b76ce5999b95820447313923759150dc2fae90740d52f9415654e1c10f3"
+    },
+    {
+      "path": "tests/test_economic_benchmarks.py",
+      "bytes": 2028,
+      "sha256": "251a4f93df4ecf3d6afd3beab85216387e0a695cf6e1ac2a6c1547d3536d3f4a"
+    },
+    {
+      "path": "tests/test_feature_importance_figure.py",
+      "bytes": 3438,
+      "sha256": "0cddb2802900b1b3865548aa03bd5d99cce7bb2d66a0338e43bd5ba33e5c0740"
+    },
+    {
+      "path": "tests/test_forecast.py",
+      "bytes": 15182,
+      "sha256": "52065a82f7620a58a80abb62220121dd0092178686c0c034f01cdc33d0f0bded"
+    },
+    {
+      "path": "tests/test_package.py",
+      "bytes": 6330,
+      "sha256": "75a372d31079085e505d6778db80dcc373b8154594d8bb3c54f40faa09fa6883"
+    },
+    {
+      "path": "tests/test_point_in_time.py",
+      "bytes": 2223,
+      "sha256": "a47ede6a2f035d679025e65861878a260c83c2045b95cf8703e6a238e9470b36"
+    },
+    {
+      "path": "tests/test_presentation.py",
+      "bytes": 1991,
+      "sha256": "8c37843db9230050b3525a95315cac739392888a92f4dcd66392b6cc60031b9c"
+    },
+    {
+      "path": "tests/test_pricing.py",
+      "bytes": 1509,
+      "sha256": "e5c2b663b2474cdde45e29f37a2ae94a192969ee650a0f63f000a5ccf9724f04"
+    },
+    {
+      "path": "tests/test_provenance.py",
+      "bytes": 2523,
+      "sha256": "b295d47e3d7d9084a05356018ffdb4d9fd308a7c95e1399243155f8823da5030"
+    },
+    {
+      "path": "tests/test_public_snapshot.py",
+      "bytes": 22799,
+      "sha256": "e8c5b97148e659a5cacd379bb6b3650dc2f69215e28291fff69d8eec7f51a48f"
+    },
+    {
+      "path": "tests/test_reporting.py",
+      "bytes": 6694,
+      "sha256": "6e215b461eab00ecf1a28ff766e2fe12e29add1ca58ce05a367d91a50275fc2a"
+    },
+    {
+      "path": "tests/test_signals.py",
+      "bytes": 6098,
+      "sha256": "297cbdda429bf2d93b617b6f7c49d38554182f1fbe8c99d819768dba34cb7cba"
+    },
+    {
+      "path": "tests/test_snapshot_cli.py",
+      "bytes": 6997,
+      "sha256": "945a72cc278ecff3ae0fe854b77a85ac1b4d80e974f1b8aad4866cd68afae16d"
+    },
+    {
+      "path": "tests/test_surface.py",
+      "bytes": 1845,
+      "sha256": "3c3183dc552fcc14e5879137217032d9ddfa5016c58a3d06d074c79a997241d6"
+    },
+    {
+      "path": "tests/test_trade_idea_cli.py",
+      "bytes": 2208,
+      "sha256": "bd76ecac089dd14a419c7b7299b2be32c5b006c7455832c06cf8120f162158de"
+    },
+    {
+      "path": "tests/test_trade_idea_csv.py",
+      "bytes": 12311,
+      "sha256": "a01724f0a3c06fcf3736ebb759779b83d0abae5a3be107f7bb60133733693724"
+    },
+    {
+      "path": "tests/test_trade_idea_data.py",
+      "bytes": 9247,
+      "sha256": "e5447115aada0fc430843b3aa915a1c07d3c1e440d80d8920f709ceab5aa0767"
+    },
+    {
+      "path": "tests/test_trade_idea_evidence.py",
+      "bytes": 8237,
+      "sha256": "00412d236bf73d843095e8ce5677a71c4ebb967306d40a871d93ac5bafc52d0d"
+    },
+    {
+      "path": "tests/test_trade_idea_feature_sets.py",
+      "bytes": 3074,
+      "sha256": "41333bab36fcbb01906500daebaa0ffaec78924d91bd3f429a8350656c636088"
+    },
+    {
+      "path": "tests/test_trade_idea_interactions.py",
+      "bytes": 4209,
+      "sha256": "83464834453676b6d8ca9cbb7d931696ffa66a6a86b46d90827b1dcce290168f"
+    },
+    {
+      "path": "tests/test_trade_idea_model.py",
+      "bytes": 8871,
+      "sha256": "0dda90c4757bb5e2ddac3b7641e83a7a9bc454a022feaa32de941e0a3a3562e1"
+    },
+    {
+      "path": "tests/test_trade_idea_publication.py",
+      "bytes": 9691,
+      "sha256": "7b79d987f5b08a91060253457dd2ce40636f7d3022d34d765f566584983efb4c"
+    },
+    {
+      "path": "tests/test_trade_idea_ranking.py",
+      "bytes": 8562,
+      "sha256": "f80b9137f20f2b5bd344b62f75ea2d3a7d0d1c4774a689d0811e5567d3b75da3"
+    },
+    {
+      "path": "tests/test_trade_idea_ranking_figure.py",
+      "bytes": 1410,
+      "sha256": "6d3db455fcf92106550fc80d4dd35f919d26d105e741c21ee29ea3854b133e6d"
+    },
+    {
+      "path": "tests/test_trade_idea_report.py",
+      "bytes": 13105,
+      "sha256": "3c7df5fda3273a435ab024521e7bf8f25942f032cafd26bbb346d6a8222e172a"
+    },
+    {
+      "path": "tests/test_trade_idea_surface.py",
+      "bytes": 2343,
+      "sha256": "00215400e7bc973626910a609c5d26170ca6ca3ef6fd8f4c6f064f4ce178c510"
+    },
+    {
+      "path": "tests/test_trade_idea_surface_fit.py",
+      "bytes": 6518,
+      "sha256": "92824d94b05936ecd5d01669cb72a5e802f6fb3a002ce2a7fce369eeb04724e4"
+    },
+    {
+      "path": "tests/test_trade_idea_targets.py",
+      "bytes": 3786,
+      "sha256": "63ab62224e3dbbfc00179d0c67802e5daf96cb06ea472454674146dba9fd7144"
+    },
+    {
+      "path": "tests/test_trade_labels.py",
+      "bytes": 7767,
+      "sha256": "928772f4e8042b06a829550497d0a678804f44069a6016cb875ff7cb3b27205a"
+    },
+    {
+      "path": "tests/test_trades.py",
+      "bytes": 22559,
+      "sha256": "74352ad98c477afd97c386bb6408c0ceb610279f3025a8f2bae199086c7efc59"
+    }
+  ]
+}

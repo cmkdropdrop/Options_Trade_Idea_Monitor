@@ -1,0 +1,37 @@
+{
+  "stage": "signals",
+  "inputs": [
+    {
+      "path": "config/default.yaml",
+      "bytes": 6281,
+      "sha256": "e7bccaca8b066c7e075b1349c85724de5e4617ba0dffc4cd69cad5ebb9df7a5f"
+    },
+    {
+      "path": "data/processed/feature_matrix.parquet",
+      "bytes": 44028,
+      "sha256": "5e3366d95d3b707707a9a5f8edc6293f5f9e7a7c1ef024fc174ce2815aaf96fa"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "data/processed/feature_events.parquet",
+      "bytes": 10471,
+      "sha256": "d5c03695da2c25a3a416e6ffec9d215275dbbaee993a022c524fcd75194dc9ff"
+    },
+    {
+      "path": "data/processed/markout_summary.parquet",
+      "bytes": 9691,
+      "sha256": "e235bde8a253f534d5fa57afa90c57734c7b483d6d66adda40b48631a0c7c2e0"
+    },
+    {
+      "path": "data/processed/markouts.parquet",
+      "bytes": 29445,
+      "sha256": "58bf55cb6820b575eb13bfa31685b7fe116c0be397d04d71790172f0132567dd"
+    },
+    {
+      "path": "data/processed/signals.parquet",
+      "bytes": 78980,
+      "sha256": "edbb45f61c5808215a9fe8728b51bfa2594f58b04b93a4adfc233783fc9dd3a2"
+    }
+  ]
+}

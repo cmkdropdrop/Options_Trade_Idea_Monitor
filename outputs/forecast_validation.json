@@ -1,0 +1,127 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "forecast_local_only_lineage",
+      "passed": true,
+      "detail": {
+        "databento_requests": 0,
+        "source_kind": "existing_local_artifacts",
+        "hash_mismatches": []
+      }
+    },
+    {
+      "name": "forecast_targets_are_observed_strict_future_labels",
+      "passed": true,
+      "detail": {
+        "rows": 155643,
+        "target_quantities": 21,
+        "specifications": 105,
+        "current_code_target_quantities": 21,
+        "target_generation": "CURRENT_21_TARGET_GENERATION",
+        "unexpected_targets": [],
+        "missing_targets": [],
+        "strict_future_violations": 0
+      }
+    },
+    {
+      "name": "forecast_purged_oos_chronology",
+      "passed": true,
+      "detail": {
+        "predictions": 88267,
+        "duplicate_predictions": 0,
+        "folds": 620,
+        "train_label_overlap_violations": 0
+      }
+    },
+    {
+      "name": "forecast_synchronized_block_null_tests",
+      "passed": true,
+      "detail": {
+        "rows": 314685,
+        "per_specification_role_min": 999,
+        "per_specification_role_max": 999,
+        "source_fallbacks": 471047,
+        "block_days": {
+          "confirmation": [
+            10
+          ],
+          "primary": [
+            5
+          ],
+          "stress": [
+            20
+          ]
+        }
+      }
+    },
+    {
+      "name": "forecast_calibration_and_evidence_gates",
+      "passed": true,
+      "detail": {
+        "calibrated_predictions": 75155,
+        "probabilities_valid": true,
+        "gate_mismatches": 0,
+        "development_passes": 14,
+        "live_model_eligible": 13
+      }
+    },
+    {
+      "name": "forecast_cross_fitted_shap_and_feature_usability",
+      "passed": true,
+      "detail": {
+        "shap_rows": 93000,
+        "max_additivity_error": 1.2624904129066028e-08,
+        "max_prediction_reproduction_error": 0.0,
+        "usable_features": 32,
+        "usable_feature_rule_violations": 0
+      }
+    },
+    {
+      "name": "forecast_live_status_and_zero_request_safety",
+      "passed": true,
+      "detail": {
+        "latest_rows": 72,
+        "live_watch_rows": 0,
+        "live_status_violations": 0,
+        "driver_confirmation_violations": 0,
+        "maximum_staleness_business_days": 3
+      }
+    },
+    {
+      "name": "forecast_decision_benchmarks_clusters_and_lofo",
+      "passed": true,
+      "detail": {
+        "candidate_prediction_rows": 441335,
+        "candidate_models": [
+          "elastic_net",
+          "historical_mean",
+          "trader_ridge",
+          "xgboost",
+          "zero_change"
+        ],
+        "duplicate_predictions": 0,
+        "candidate_null_rows": 629370,
+        "expected_candidate_null_rows": 629370,
+        "selection_violations": 0,
+        "decision_eligible": 9,
+        "eligibility_violations": 0,
+        "usable_dynamic_features": 6,
+        "feature_rule_violations": 0,
+        "strong_holdout_significant_features_all_tested": 5,
+        "strong_holdout_significant_eligible_dynamic_features": 0,
+        "strong_feature_rule_violations": 0,
+        "live_watch_rows": 0,
+        "live_status_violations": 0,
+        "maximum_additivity_error": 6.938893903907228e-18
+      }
+    },
+    {
+      "name": "no_embedded_databento_key",
+      "passed": true,
+      "detail": {
+        "matching_files": []
+      }
+    }
+  ]
+}

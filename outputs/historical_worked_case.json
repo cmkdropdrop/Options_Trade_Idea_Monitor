@@ -1,0 +1,697 @@
+{
+  "artifact_scope": "HISTORICAL_POINT_IN_TIME_WORKED_CASE_NOT_BACKTEST",
+  "case_role": "INDEPENDENT_EXECUTION_MECHANICS_DRILL",
+  "signal_lineage": {
+    "selection_basis": "RV_RESIDUAL_ZSCORE_PLUS_COMPLETE_QUOTE_COVERAGE",
+    "selected_by_daily_ml_forecast": false,
+    "matching_ml_forecast_id": "NOT_USED",
+    "feature_importance_used_for_selection_or_confirmation": false,
+    "relationship_to_current_ml_cards": "NONE",
+    "purpose": "LISTED_MAPPING_EXECUTION_COST_AND_RISK_MECHANICS_ONLY"
+  },
+  "distribution_scope": "DERIVED_AGGREGATES_WITHOUT_ROW_LEVEL_MARKET_DATA",
+  "assessment_status": "REVIEW_CANDIDATE",
+  "first_failed_gate": "NONE",
+  "decision": "Eligible for human trader review after passing the explicitly illustrative work-sample feasibility and thesis-cost-recovery screens; expected risk/reward and execution authority are not established.",
+  "next_action": "Human trader revalidates signal persistence and entry fair value, specifies the expected-move distribution and stop/exit logic, checks executable depth beyond top of book, and applies desk-approved limits before any order consideration.",
+  "data_boundary": {
+    "row_level_market_data_included": false,
+    "contract_identifiers_included": false,
+    "prices_sizes_and_market_timestamps_included": false,
+    "description": "Only non-reconstructable derived aggregates and generic leg roles are published. Locally licensed contract identifiers, BBO prices, sizes and market-data timestamps are intentionally withheld."
+  },
+  "selection": {
+    "rule": "Scan feature events chronologically; require a verified receive-time signal, select the bounded butterfly roles from the signal-date chain, then use the first later locally licensed quote window within five business sessions that passes the complete-package audit.",
+    "uses_future_return_markout_or_realized_performance": false,
+    "coverage_selection_disclosure": "The example is selected for complete local quote coverage and explanatory breadth, not for a favorable later outcome. It is therefore pedagogical, not a representative or unbiased performance sample.",
+    "prior_candidates_rejected_for_coverage_or_chronology": 25,
+    "row_level_rejection_log_included": false
+  },
+  "chronology": {
+    "signal_date": "2026-01-14",
+    "signal_date_chain_reference": "2026-01-14",
+    "quote_review_date": "2026-01-21",
+    "signal_age_business_days": 5,
+    "chronology_check": "PASS_IN_LOCAL_LICENSED_AUDIT",
+    "chronology_rule": "Internal receive-time checks verify every required quote strictly follows signal availability; exact market-data timestamps are not redistributed."
+  },
+  "signal": {
+    "case_id": "WTI_BUTTERFLY_RV_PUBLIC_001",
+    "event_date": "2026-01-14",
+    "feature": "WTI_60D_BUTTERFLY",
+    "event_score": -8.79,
+    "quality_score": 0.67,
+    "direction": "LONG_FEATURE",
+    "interpretation": "The WTI 60D normal butterfly screened unusually low relative to its point-in-time factor history; investigate a long 60D fly versus a 30D fly hedge, subject to later quote, cost and risk review."
+  },
+  "structure": {
+    "expression": "vega-scaled target-tenor butterfly versus historical beta hedge tenor",
+    "normal_butterfly_definition": "F=0.5*(put25_iv+call25_iv)-0.5*(atm_put_iv+atm_call_iv)",
+    "listed_integer_package_coefficients": [
+      1,
+      1,
+      -1,
+      -1
+    ],
+    "listed_package_normal_butterfly_feature_units": 2.0,
+    "relative_fly_definition": "R=F_target-beta*F_benchmark",
+    "benchmark_feature": "WTI_30D_BUTTERFLY",
+    "hedge_beta": 0.563793,
+    "hedge_correlation": 0.94602,
+    "strike_selection_information_set": "SIGNAL_DATE_ONLY",
+    "quantity_sizing_information_set": "LATER_POST_SIGNAL_BBO",
+    "quote_quality_summary": {
+      "required_option_legs": 8,
+      "complete_post_signal_bbo_check": "PASS_IN_LOCAL_LICENSED_AUDIT",
+      "displayed_touch_size_check": "PASS_IN_LOCAL_LICENSED_AUDIT",
+      "row_level_quotes_included": false
+    },
+    "listed_legs": [
+      {
+        "leg_id": "TARGET_60D_25D_PUT_WING",
+        "role": "target",
+        "tenor_bucket": "60D",
+        "option_role": "25D_PUT_WING",
+        "side": 1,
+        "quantity": 3,
+        "unit_coefficient": 1.0,
+        "feature_definition_coefficient": 0.5,
+        "listed_package_feature_units": 2.0,
+        "quote_coverage_status": "PASS_IN_LOCAL_LICENSED_AUDIT"
+      },
+      {
+        "leg_id": "TARGET_60D_25D_CALL_WING",
+        "role": "target",
+        "tenor_bucket": "60D",
+        "option_role": "25D_CALL_WING",
+        "side": 1,
+        "quantity": 3,
+        "unit_coefficient": 1.0,
+        "feature_definition_coefficient": 0.5,
+        "listed_package_feature_units": 2.0,
+        "quote_coverage_status": "PASS_IN_LOCAL_LICENSED_AUDIT"
+      },
+      {
+        "leg_id": "TARGET_60D_ATM_PUT",
+        "role": "target",
+        "tenor_bucket": "60D",
+        "option_role": "ATM_PUT",
+        "side": -1,
+        "quantity": 3,
+        "unit_coefficient": -1.0,
+        "feature_definition_coefficient": -0.5,
+        "listed_package_feature_units": 2.0,
+        "quote_coverage_status": "PASS_IN_LOCAL_LICENSED_AUDIT"
+      },
+      {
+        "leg_id": "TARGET_60D_ATM_CALL",
+        "role": "target",
+        "tenor_bucket": "60D",
+        "option_role": "ATM_CALL",
+        "side": -1,
+        "quantity": 3,
+        "unit_coefficient": -1.0,
+        "feature_definition_coefficient": -0.5,
+        "listed_package_feature_units": 2.0,
+        "quote_coverage_status": "PASS_IN_LOCAL_LICENSED_AUDIT"
+      },
+      {
+        "leg_id": "BENCHMARK_30D_25D_PUT_WING",
+        "role": "benchmark",
+        "tenor_bucket": "30D",
+        "option_role": "25D_PUT_WING",
+        "side": -1,
+        "quantity": 3,
+        "unit_coefficient": 1.0,
+        "feature_definition_coefficient": 0.5,
+        "listed_package_feature_units": 2.0,
+        "quote_coverage_status": "PASS_IN_LOCAL_LICENSED_AUDIT"
+      },
+      {
+        "leg_id": "BENCHMARK_30D_25D_CALL_WING",
+        "role": "benchmark",
+        "tenor_bucket": "30D",
+        "option_role": "25D_CALL_WING",
+        "side": -1,
+        "quantity": 3,
+        "unit_coefficient": 1.0,
+        "feature_definition_coefficient": 0.5,
+        "listed_package_feature_units": 2.0,
+        "quote_coverage_status": "PASS_IN_LOCAL_LICENSED_AUDIT"
+      },
+      {
+        "leg_id": "BENCHMARK_30D_ATM_PUT",
+        "role": "benchmark",
+        "tenor_bucket": "30D",
+        "option_role": "ATM_PUT",
+        "side": 1,
+        "quantity": 3,
+        "unit_coefficient": -1.0,
+        "feature_definition_coefficient": -0.5,
+        "listed_package_feature_units": 2.0,
+        "quote_coverage_status": "PASS_IN_LOCAL_LICENSED_AUDIT"
+      },
+      {
+        "leg_id": "BENCHMARK_30D_ATM_CALL",
+        "role": "benchmark",
+        "tenor_bucket": "30D",
+        "option_role": "ATM_CALL",
+        "side": 1,
+        "quantity": 3,
+        "unit_coefficient": -1.0,
+        "feature_definition_coefficient": -0.5,
+        "listed_package_feature_units": 2.0,
+        "quote_coverage_status": "PASS_IN_LOCAL_LICENSED_AUDIT"
+      }
+    ]
+  },
+  "gate_assessment": [
+    {
+      "gate": "point_in_time_signal_and_strike_selection",
+      "status": "PASS",
+      "evidence": "actual settlement receive time; signal-date chain only"
+    },
+    {
+      "gate": "later_post_signal_bbo_and_displayed_size",
+      "status": "PASS",
+      "evidence": "all required option BBOs are later than signal availability; no futures execution quote is required because each delta hedge rounds to zero contracts"
+    },
+    {
+      "gate": "illustrative_execution_cost_limit",
+      "status": "PASS",
+      "evidence": "estimated options+futures execution cost 456.00 <= 1000.00 USD"
+    },
+    {
+      "gate": "illustrative_greek_limits",
+      "status": "PASS",
+      "evidence": "configured Greek limits pass"
+    },
+    {
+      "gate": "illustrative_static_payoff_cap",
+      "status": "PASS",
+      "evidence": "largest static expiry-component loss 15540.00 <= 20000.00 USD"
+    },
+    {
+      "gate": "illustrative_static_scenario_limit",
+      "status": "PASS",
+      "evidence": "worst static stress after estimated execution costs -989.06 USD versus -2500.00 USD limit",
+      "worst_value_change_usd": -989.0608962459908
+    },
+    {
+      "gate": "illustrative_thesis_cost_recovery",
+      "status": "PASS",
+      "evidence": "cost breakeven 0.86 normal residual-fly vol points versus 2.00 limit; two-residual-point thesis after costs 610.14 USD",
+      "reference_scenario": "fly_rv_thesis_relative_2vol_min_norm",
+      "required_decision_rule": "a pre-cost two-normal-residual-fly-vol-point thesis must cover BBO crossing and fees, and breakeven must not exceed the illustrative two-residual-point cap"
+    }
+  ],
+  "risk": {
+    "evaluation_status": "PASS",
+    "reason": "complete post-signal quotes available; limits evaluated separately",
+    "net_greeks": {
+      "delta": -137.99,
+      "gamma": 4772.64,
+      "vega": -19.08,
+      "theta": -33.82,
+      "vanna": 234.53,
+      "volga": 0.0035
+    },
+    "gross_absolute_greeks": {
+      "delta": 9021.78,
+      "gamma": 5177.84,
+      "vega": 1703.67,
+      "theta": 938.25,
+      "vanna": 246.09,
+      "volga": 0.2177
+    },
+    "futures_hedges": [
+      {
+        "bucket": "BENCHMARK_30D",
+        "contracts": 0,
+        "exact_contracts": -0.027,
+        "residual_delta_contracts": 0.027,
+        "quote_status": "NO_INTEGER_HEDGE_REQUIRED"
+      },
+      {
+        "bucket": "TARGET_60D",
+        "contracts": 0,
+        "exact_contracts": 0.165,
+        "residual_delta_contracts": -0.165,
+        "quote_status": "NO_INTEGER_HEDGE_REQUIRED"
+      }
+    ],
+    "costs": {
+      "option_contracts": 24,
+      "futures_contracts": 0,
+      "estimated_option_quote_cross_cost_usd": 420.0,
+      "estimated_futures_quote_cross_cost_usd": 0.0,
+      "estimated_quote_cross_cost_usd": 420.0,
+      "estimated_option_fees_usd": 36.0,
+      "estimated_futures_fees_usd": 0.0,
+      "estimated_candidate_fees_usd": 36.0,
+      "estimated_total_cost_usd": 456.0
+    },
+    "relative_fly_hedge_diagnostics": {
+      "historical_target_on_benchmark_beta": 0.563793,
+      "executed_shape_beta": 0.671947,
+      "executed_shape_beta_minus_historical_beta": 0.108154,
+      "signed_normal_fly_point_value_by_role_usd": {
+        "target": 509.49,
+        "benchmark": -342.35
+      },
+      "normal_fly_point_value_unit": "USD_PER_ONE_IV_PERCENTAGE_POINT",
+      "interpretation": "Executed beta reflects integer listed packages; the difference from the historical regression beta is residual common-shape exposure, not hidden precision."
+    },
+    "relative_fly_cost_breakeven": {
+      "gross_value_change_per_1vol_point_usd": 533.062995,
+      "gross_value_change_per_1_normal_residual_fly_vol_point_usd": 533.062995,
+      "estimated_execution_cost_usd": 456.0,
+      "approximate_breakeven_relative_fly_vol_points": 0.855434,
+      "unit": "NORMAL_25_DELTA_BUTTERFLY_RESIDUAL_VOL_POINTS",
+      "relative_fly_definition": "dR=dF_target-beta*dF_benchmark",
+      "reference_scenario": "fly_rv_thesis_relative_1vol_min_norm",
+      "target_benchmark_move_allocation": "MINIMUM_EUCLIDEAN_NORM_SUBJECT_TO_RESIDUAL_MOVE",
+      "interpretation": "normal 25-delta butterfly residual repricing needed to recover estimated BBO crossing and fees along the disclosed minimum-norm target/benchmark path; not an expected return or fill forecast"
+    },
+    "static_expiry_payoff": [
+      {
+        "role": "target",
+        "tenor_bucket": "60D",
+        "static_max_loss_usd": 15540.0,
+        "static_max_gain_usd": 14460.0,
+        "calculation": "intrinsic payoff at each strike and non-negative futures boundaries; quote-touch premium included"
+      },
+      {
+        "role": "benchmark",
+        "tenor_bucket": "30D",
+        "static_max_loss_usd": 11940.0,
+        "static_max_gain_usd": 12060.0,
+        "calculation": "intrinsic payoff at each strike and non-negative futures boundaries; quote-touch premium included"
+      }
+    ],
+    "scenario_value_changes": [
+      {
+        "scenario": "underlying_down_1sigma",
+        "spot_shock_sigma": -1.0,
+        "parallel_vol_shift_points": 0.0,
+        "days_forward": 0,
+        "option_value_change_usd_after_quote_touch": -143.86,
+        "futures_hedge_value_change_usd_after_quote_touch": 0.0,
+        "candidate_value_change_usd_after_quote_touch": -143.86,
+        "candidate_model_value_change_usd_from_mid": 276.14,
+        "candidate_value_change_usd_after_estimated_costs": -179.86
+      },
+      {
+        "scenario": "underlying_up_1sigma",
+        "spot_shock_sigma": 1.0,
+        "parallel_vol_shift_points": 0.0,
+        "days_forward": 0,
+        "option_value_change_usd_after_quote_touch": -523.01,
+        "futures_hedge_value_change_usd_after_quote_touch": 0.0,
+        "candidate_value_change_usd_after_quote_touch": -523.01,
+        "candidate_model_value_change_usd_from_mid": -103.01,
+        "candidate_value_change_usd_after_estimated_costs": -559.01
+      },
+      {
+        "scenario": "parallel_vol_down_5pt",
+        "spot_shock_sigma": 0.0,
+        "parallel_vol_shift_points": -5.0,
+        "days_forward": 0,
+        "option_value_change_usd_after_quote_touch": -154.13,
+        "futures_hedge_value_change_usd_after_quote_touch": 0.0,
+        "candidate_value_change_usd_after_quote_touch": -154.13,
+        "candidate_model_value_change_usd_from_mid": 265.87,
+        "candidate_value_change_usd_after_estimated_costs": -190.13
+      },
+      {
+        "scenario": "parallel_vol_up_5pt",
+        "spot_shock_sigma": 0.0,
+        "parallel_vol_shift_points": 5.0,
+        "days_forward": 0,
+        "option_value_change_usd_after_quote_touch": -510.91,
+        "futures_hedge_value_change_usd_after_quote_touch": 0.0,
+        "candidate_value_change_usd_after_quote_touch": -510.91,
+        "candidate_model_value_change_usd_from_mid": -90.91,
+        "candidate_value_change_usd_after_estimated_costs": -546.91
+      },
+      {
+        "scenario": "one_day_carry",
+        "spot_shock_sigma": 0.0,
+        "parallel_vol_shift_points": 0.0,
+        "days_forward": 1,
+        "option_value_change_usd_after_quote_touch": -453.82,
+        "futures_hedge_value_change_usd_after_quote_touch": 0.0,
+        "candidate_value_change_usd_after_quote_touch": -453.82,
+        "candidate_model_value_change_usd_from_mid": -33.82,
+        "candidate_value_change_usd_after_estimated_costs": -489.82
+      },
+      {
+        "scenario": "five_day_carry",
+        "spot_shock_sigma": 0.0,
+        "parallel_vol_shift_points": 0.0,
+        "days_forward": 5,
+        "option_value_change_usd_after_quote_touch": -568.24,
+        "futures_hedge_value_change_usd_after_quote_touch": 0.0,
+        "candidate_value_change_usd_after_quote_touch": -568.24,
+        "candidate_model_value_change_usd_from_mid": -148.24,
+        "candidate_value_change_usd_after_estimated_costs": -604.24
+      },
+      {
+        "scenario": "downside_stress_2sigma_vol_up_10pt_5d",
+        "spot_shock_sigma": -2.0,
+        "parallel_vol_shift_points": 10.0,
+        "days_forward": 5,
+        "option_value_change_usd_after_quote_touch": -271.56,
+        "futures_hedge_value_change_usd_after_quote_touch": 0.0,
+        "candidate_value_change_usd_after_quote_touch": -271.56,
+        "candidate_model_value_change_usd_from_mid": 148.44,
+        "candidate_value_change_usd_after_estimated_costs": -307.56
+      },
+      {
+        "scenario": "upside_stress_2sigma_vol_down_5pt_5d",
+        "spot_shock_sigma": 2.0,
+        "parallel_vol_shift_points": -5.0,
+        "days_forward": 5,
+        "option_value_change_usd_after_quote_touch": -624.36,
+        "futures_hedge_value_change_usd_after_quote_touch": 0.0,
+        "candidate_value_change_usd_after_quote_touch": -624.36,
+        "candidate_model_value_change_usd_from_mid": -204.36,
+        "candidate_value_change_usd_after_estimated_costs": -660.36
+      },
+      {
+        "scenario": "downside_gap_3sigma_vol_up_15pt_1d",
+        "spot_shock_sigma": -3.0,
+        "parallel_vol_shift_points": 15.0,
+        "days_forward": 1,
+        "option_value_change_usd_after_quote_touch": -319.66,
+        "futures_hedge_value_change_usd_after_quote_touch": 0.0,
+        "candidate_value_change_usd_after_quote_touch": -319.66,
+        "candidate_model_value_change_usd_from_mid": 100.34,
+        "candidate_value_change_usd_after_estimated_costs": -355.66
+      },
+      {
+        "scenario": "fly_rv_thesis_relative_1vol_min_norm",
+        "scenario_family": "RELATIVE_BUTTERFLY_SHAPE",
+        "butterfly_unit": "NORMAL_25_DELTA_BUTTERFLY_VOL_POINTS",
+        "butterfly_definition": "F=0.5*(put25_iv+call25_iv)-0.5*(atm_put_iv+atm_call_iv)",
+        "relative_fly_definition": "dR=dF_target-beta*dF_benchmark",
+        "target_benchmark_move_allocation": "MINIMUM_EUCLIDEAN_NORM_SUBJECT_TO_RESIDUAL_MOVE",
+        "shape_shock_construction": "minimum-norm target/benchmark feature moves satisfying dR; within each fly, minimum-norm leg-IV shifts whose dot product with [+0.5,+0.5,-0.5,-0.5] equals that feature move",
+        "target_on_benchmark_beta": 0.563793,
+        "executed_shape_beta": 0.671947,
+        "executed_shape_beta_minus_historical_beta": 0.108154,
+        "position_favorable_relative_fly_move_vol_points": 1.0,
+        "relative_fly_move_vol_points": 1.0,
+        "target_fly_move_vol_points": 0.758805,
+        "benchmark_fly_move_vol_points": -0.427809,
+        "reconstructed_relative_fly_move_vol_points": 1.0,
+        "option_value_change_usd_after_quote_touch": 113.06,
+        "futures_hedge_value_change_usd_after_quote_touch": 0.0,
+        "candidate_value_change_usd_after_quote_touch": 113.06,
+        "candidate_model_value_change_usd_from_mid": 533.06,
+        "candidate_value_change_usd_after_estimated_costs": 77.06,
+        "signed_normal_fly_point_value_by_role_usd": {
+          "target": 509.49,
+          "benchmark": -342.35
+        },
+        "normal_fly_point_value_unit": "USD_PER_ONE_IV_PERCENTAGE_POINT",
+        "generic_leg_iv_shifts": [
+          {
+            "leg_id": "TARGET_60D_25D_PUT_WING",
+            "role": "target",
+            "feature_definition_coefficient": 0.5,
+            "implied_vol_shift_points": 0.37940228,
+            "implied_vol_shift_decimal": 0.0037940228
+          },
+          {
+            "leg_id": "TARGET_60D_25D_CALL_WING",
+            "role": "target",
+            "feature_definition_coefficient": 0.5,
+            "implied_vol_shift_points": 0.37940228,
+            "implied_vol_shift_decimal": 0.0037940228
+          },
+          {
+            "leg_id": "TARGET_60D_ATM_PUT",
+            "role": "target",
+            "feature_definition_coefficient": -0.5,
+            "implied_vol_shift_points": -0.37940228,
+            "implied_vol_shift_decimal": -0.0037940228
+          },
+          {
+            "leg_id": "TARGET_60D_ATM_CALL",
+            "role": "target",
+            "feature_definition_coefficient": -0.5,
+            "implied_vol_shift_points": -0.37940228,
+            "implied_vol_shift_decimal": -0.0037940228
+          },
+          {
+            "leg_id": "BENCHMARK_30D_25D_PUT_WING",
+            "role": "benchmark",
+            "feature_definition_coefficient": 0.5,
+            "implied_vol_shift_points": -0.2139043,
+            "implied_vol_shift_decimal": -0.002139043
+          },
+          {
+            "leg_id": "BENCHMARK_30D_25D_CALL_WING",
+            "role": "benchmark",
+            "feature_definition_coefficient": 0.5,
+            "implied_vol_shift_points": -0.2139043,
+            "implied_vol_shift_decimal": -0.002139043
+          },
+          {
+            "leg_id": "BENCHMARK_30D_ATM_PUT",
+            "role": "benchmark",
+            "feature_definition_coefficient": -0.5,
+            "implied_vol_shift_points": 0.2139043,
+            "implied_vol_shift_decimal": 0.002139043
+          },
+          {
+            "leg_id": "BENCHMARK_30D_ATM_CALL",
+            "role": "benchmark",
+            "feature_definition_coefficient": -0.5,
+            "implied_vol_shift_points": 0.2139043,
+            "implied_vol_shift_decimal": 0.002139043
+          }
+        ]
+      },
+      {
+        "scenario": "fly_rv_thesis_relative_2vol_min_norm",
+        "scenario_family": "RELATIVE_BUTTERFLY_SHAPE",
+        "butterfly_unit": "NORMAL_25_DELTA_BUTTERFLY_VOL_POINTS",
+        "butterfly_definition": "F=0.5*(put25_iv+call25_iv)-0.5*(atm_put_iv+atm_call_iv)",
+        "relative_fly_definition": "dR=dF_target-beta*dF_benchmark",
+        "target_benchmark_move_allocation": "MINIMUM_EUCLIDEAN_NORM_SUBJECT_TO_RESIDUAL_MOVE",
+        "shape_shock_construction": "minimum-norm target/benchmark feature moves satisfying dR; within each fly, minimum-norm leg-IV shifts whose dot product with [+0.5,+0.5,-0.5,-0.5] equals that feature move",
+        "target_on_benchmark_beta": 0.563793,
+        "executed_shape_beta": 0.671947,
+        "executed_shape_beta_minus_historical_beta": 0.108154,
+        "position_favorable_relative_fly_move_vol_points": 2.0,
+        "relative_fly_move_vol_points": 2.0,
+        "target_fly_move_vol_points": 1.517609,
+        "benchmark_fly_move_vol_points": -0.855617,
+        "reconstructed_relative_fly_move_vol_points": 2.0,
+        "option_value_change_usd_after_quote_touch": 646.14,
+        "futures_hedge_value_change_usd_after_quote_touch": 0.0,
+        "candidate_value_change_usd_after_quote_touch": 646.14,
+        "candidate_model_value_change_usd_from_mid": 1066.14,
+        "candidate_value_change_usd_after_estimated_costs": 610.14,
+        "signed_normal_fly_point_value_by_role_usd": {
+          "target": 509.49,
+          "benchmark": -342.35
+        },
+        "normal_fly_point_value_unit": "USD_PER_ONE_IV_PERCENTAGE_POINT",
+        "generic_leg_iv_shifts": [
+          {
+            "leg_id": "TARGET_60D_25D_PUT_WING",
+            "role": "target",
+            "feature_definition_coefficient": 0.5,
+            "implied_vol_shift_points": 0.75880457,
+            "implied_vol_shift_decimal": 0.0075880457
+          },
+          {
+            "leg_id": "TARGET_60D_25D_CALL_WING",
+            "role": "target",
+            "feature_definition_coefficient": 0.5,
+            "implied_vol_shift_points": 0.75880457,
+            "implied_vol_shift_decimal": 0.0075880457
+          },
+          {
+            "leg_id": "TARGET_60D_ATM_PUT",
+            "role": "target",
+            "feature_definition_coefficient": -0.5,
+            "implied_vol_shift_points": -0.75880457,
+            "implied_vol_shift_decimal": -0.0075880457
+          },
+          {
+            "leg_id": "TARGET_60D_ATM_CALL",
+            "role": "target",
+            "feature_definition_coefficient": -0.5,
+            "implied_vol_shift_points": -0.75880457,
+            "implied_vol_shift_decimal": -0.0075880457
+          },
+          {
+            "leg_id": "BENCHMARK_30D_25D_PUT_WING",
+            "role": "benchmark",
+            "feature_definition_coefficient": 0.5,
+            "implied_vol_shift_points": -0.4278086,
+            "implied_vol_shift_decimal": -0.004278086
+          },
+          {
+            "leg_id": "BENCHMARK_30D_25D_CALL_WING",
+            "role": "benchmark",
+            "feature_definition_coefficient": 0.5,
+            "implied_vol_shift_points": -0.4278086,
+            "implied_vol_shift_decimal": -0.004278086
+          },
+          {
+            "leg_id": "BENCHMARK_30D_ATM_PUT",
+            "role": "benchmark",
+            "feature_definition_coefficient": -0.5,
+            "implied_vol_shift_points": 0.4278086,
+            "implied_vol_shift_decimal": 0.004278086
+          },
+          {
+            "leg_id": "BENCHMARK_30D_ATM_CALL",
+            "role": "benchmark",
+            "feature_definition_coefficient": -0.5,
+            "implied_vol_shift_points": 0.4278086,
+            "implied_vol_shift_decimal": 0.004278086
+          }
+        ]
+      },
+      {
+        "scenario": "fly_rv_adverse_relative_1vol_min_norm",
+        "scenario_family": "RELATIVE_BUTTERFLY_SHAPE",
+        "butterfly_unit": "NORMAL_25_DELTA_BUTTERFLY_VOL_POINTS",
+        "butterfly_definition": "F=0.5*(put25_iv+call25_iv)-0.5*(atm_put_iv+atm_call_iv)",
+        "relative_fly_definition": "dR=dF_target-beta*dF_benchmark",
+        "target_benchmark_move_allocation": "MINIMUM_EUCLIDEAN_NORM_SUBJECT_TO_RESIDUAL_MOVE",
+        "shape_shock_construction": "minimum-norm target/benchmark feature moves satisfying dR; within each fly, minimum-norm leg-IV shifts whose dot product with [+0.5,+0.5,-0.5,-0.5] equals that feature move",
+        "target_on_benchmark_beta": 0.563793,
+        "executed_shape_beta": 0.671947,
+        "executed_shape_beta_minus_historical_beta": 0.108154,
+        "position_favorable_relative_fly_move_vol_points": -1.0,
+        "relative_fly_move_vol_points": -1.0,
+        "target_fly_move_vol_points": -0.758805,
+        "benchmark_fly_move_vol_points": 0.427809,
+        "reconstructed_relative_fly_move_vol_points": -1.0,
+        "option_value_change_usd_after_quote_touch": -953.06,
+        "futures_hedge_value_change_usd_after_quote_touch": 0.0,
+        "candidate_value_change_usd_after_quote_touch": -953.06,
+        "candidate_model_value_change_usd_from_mid": -533.06,
+        "candidate_value_change_usd_after_estimated_costs": -989.06,
+        "signed_normal_fly_point_value_by_role_usd": {
+          "target": 509.49,
+          "benchmark": -342.35
+        },
+        "normal_fly_point_value_unit": "USD_PER_ONE_IV_PERCENTAGE_POINT",
+        "generic_leg_iv_shifts": [
+          {
+            "leg_id": "TARGET_60D_25D_PUT_WING",
+            "role": "target",
+            "feature_definition_coefficient": 0.5,
+            "implied_vol_shift_points": -0.37940228,
+            "implied_vol_shift_decimal": -0.0037940228
+          },
+          {
+            "leg_id": "TARGET_60D_25D_CALL_WING",
+            "role": "target",
+            "feature_definition_coefficient": 0.5,
+            "implied_vol_shift_points": -0.37940228,
+            "implied_vol_shift_decimal": -0.0037940228
+          },
+          {
+            "leg_id": "TARGET_60D_ATM_PUT",
+            "role": "target",
+            "feature_definition_coefficient": -0.5,
+            "implied_vol_shift_points": 0.37940228,
+            "implied_vol_shift_decimal": 0.0037940228
+          },
+          {
+            "leg_id": "TARGET_60D_ATM_CALL",
+            "role": "target",
+            "feature_definition_coefficient": -0.5,
+            "implied_vol_shift_points": 0.37940228,
+            "implied_vol_shift_decimal": 0.0037940228
+          },
+          {
+            "leg_id": "BENCHMARK_30D_25D_PUT_WING",
+            "role": "benchmark",
+            "feature_definition_coefficient": 0.5,
+            "implied_vol_shift_points": 0.2139043,
+            "implied_vol_shift_decimal": 0.002139043
+          },
+          {
+            "leg_id": "BENCHMARK_30D_25D_CALL_WING",
+            "role": "benchmark",
+            "feature_definition_coefficient": 0.5,
+            "implied_vol_shift_points": 0.2139043,
+            "implied_vol_shift_decimal": 0.002139043
+          },
+          {
+            "leg_id": "BENCHMARK_30D_ATM_PUT",
+            "role": "benchmark",
+            "feature_definition_coefficient": -0.5,
+            "implied_vol_shift_points": -0.2139043,
+            "implied_vol_shift_decimal": -0.002139043
+          },
+          {
+            "leg_id": "BENCHMARK_30D_ATM_CALL",
+            "role": "benchmark",
+            "feature_definition_coefficient": -0.5,
+            "implied_vol_shift_points": -0.2139043,
+            "implied_vol_shift_decimal": -0.002139043
+          }
+        ]
+      }
+    ],
+    "limits": {
+      "profile_name": "ILLUSTRATIVE_WORK_SAMPLE_LIMITS_V1",
+      "authority": "WORK_SAMPLE_ONLY_NOT_DESK_APPROVED",
+      "desk_approved": false,
+      "interpretation": "Illustrative work-sample guardrails only; they are not employer limits, risk authority or an order instruction.",
+      "all_pass": true,
+      "cost": {
+        "status": "PASS",
+        "evidence": "estimated options+futures execution cost 456.00 <= 1000.00 USD"
+      },
+      "greeks": {
+        "status": "PASS",
+        "evidence": "configured Greek limits pass"
+      },
+      "scenario_loss": {
+        "status": "PASS",
+        "evidence": "worst static stress after estimated execution costs -989.06 USD versus -2500.00 USD limit",
+        "worst_value_change_usd": -989.0608962459908
+      },
+      "static_payoff": {
+        "status": "PASS",
+        "evidence": "largest static expiry-component loss 15540.00 <= 20000.00 USD"
+      },
+      "thesis_cost_recovery": {
+        "status": "PASS",
+        "evidence": "cost breakeven 0.86 normal residual-fly vol points versus 2.00 limit; two-residual-point thesis after costs 610.14 USD",
+        "reference_scenario": "fly_rv_thesis_relative_2vol_min_norm",
+        "required_decision_rule": "a pre-cost two-normal-residual-fly-vol-point thesis must cover BBO crossing and fees, and breakeven must not exceed the illustrative two-residual-point cap"
+      },
+      "expected_risk_reward": {
+        "status": "NOT_EVALUATED",
+        "reason": "No expected move distribution, entry fair-value revalidation, win probability, stop or exit rule is asserted; these remain human and desk review questions."
+      }
+    },
+    "unresolved_for_execution": {
+      "status": "NOT_EVALUATED",
+      "items": [
+        "signal persistence and entry fair value at the later quote-review date",
+        "expected move distribution, win probability and required hit rate",
+        "stop, exit, dynamic hedge and portfolio interaction",
+        "depth beyond top of book, impact, queue and legging risk",
+        "desk-approved limits and execution authority"
+      ]
+    }
+  },
+  "realized_performance": {
+    "evaluation_status": "NOT_EVALUATED_BY_DESIGN",
+    "reason": "no fill, exit, markout or future return is consulted"
+  }
+}

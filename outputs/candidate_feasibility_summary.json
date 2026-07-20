@@ -1,0 +1,15 @@
+{
+  "audit_scope": "HISTORICAL_QUOTE_FEASIBILITY_NOT_STRATEGY_BACKTEST",
+  "strategy_backtest": false,
+  "assessment_status": "NO_TRADE",
+  "audit_completed": true,
+  "decision_use": "Test whether feature-ranked candidates reach chronology, quote and risk review; this artifact reports candidate feasibility only.",
+  "selection_rule": "first 24 point-in-time feature-event candidate snapshots after 2025-07-15, chronologically ordered; assessment stops at the first failed gate",
+  "candidates": 24,
+  "review_candidates": 0,
+  "no_trade": 24,
+  "chronology_failures": 24,
+  "first_failed_gate_counts": {
+    "signal_before_quote_window_end": 24
+  }
+}
