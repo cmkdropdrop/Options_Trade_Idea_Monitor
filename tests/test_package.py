@@ -92,6 +92,7 @@ def test_clean_directory_is_allowlisted_manifested_and_replaces_stale_content(
     figures = sorted(path.name for path in (clean / "docs" / "figures").glob("*.png"))
     assert markdowns == ["README.md"]
     assert figures == [
+        "dashboard_reviewer_path.png",
         "feature_importance_summary.png",
         "trade_idea_ranking.png",
         "volatility_surface_fit.png",

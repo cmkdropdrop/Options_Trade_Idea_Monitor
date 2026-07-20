@@ -28,6 +28,7 @@ clean/
 !docs/figures/volatility_surface_fit.png
 !docs/figures/feature_importance_summary.png
 !docs/figures/trade_idea_ranking.png
+!docs/figures/dashboard_reviewer_path.png
 !.github/workflows/*.yml
 
 __pycache__/
@@ -37,3 +38,6 @@ __pycache__/
 *.egg-info/
 .venv/
 .env
+
+# Locally generated receiver archives.
+/Options_Trade_Idea_Monitor_*.zip

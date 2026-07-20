@@ -1,5 +1,32 @@
 # Energy Options Surface Monitor + Classic Trade Idea Generator
 
+## 3-minute reviewer path
+
+**Desk question.** Given today's WTI and Henry Hub volatility surfaces, which familiar
+option structures are worth reviewing first, what current features support them, and does
+the evidence clear the risk and validation hurdles?
+
+**Five structures reviewed.** ATM straddle · 25D downside risk reversal · 25D butterfly ·
+10D/25D put wing · 30x90 ATM calendar.
+
+**Current decision — `NO_TRADE`.** As of 14 July 2026, all 26 primary candidates remain
+`NO_TRADE`; none of the ten family/horizon models clears every Development, fixed-holdout
+and contextual-uplift requirement. This is the correct fail-closed result: an unusual
+surface or a high attribution score can rank the research queue, but it cannot substitute
+for predictive evidence, conservative costs and a complete validation path.
+
+<a href="docs/figures/dashboard_reviewer_path.png">
+  <img src="docs/figures/dashboard_reviewer_path.png" alt="Dashboard showing the current NO_TRADE verdict and Surface Monitor" width="820">
+</a>
+
+**Historical worked case.** The [WTI butterfly execution-mechanics drill](outputs/historical_worked_case.json)
+shows the other half of the process: complete quote coverage, costs, Greeks and scenario
+limits carried through a listed-structure review. It is deliberately separate from the
+current signal and explicitly labelled a point-in-time execution exercise, **not a
+backtest**; the dashboard renders it under **Appendix · Execution Drill**.
+
+## Technical appendix
+
 This work sample answers one practical desk question:
 
 > Given today's WTI and Henry Hub volatility surfaces, which familiar option structures
@@ -16,7 +43,7 @@ the sortable [CSV](outputs/classic_trade_ideas.csv); the nested
 [JSON](outputs/classic_trade_ideas.json) preserves the audit structure without duplicating
 individual results in prose.
 
-## Current verdict
+### Current verdict
 
 | As of | Markets | Classic families | Primary candidates | Human-review candidates | Result |
 |---|---:|---:|---:|---:|---|
@@ -41,9 +68,9 @@ current listed smiles + contextual features
         REVIEW_CANDIDATE or NO_TRADE
 ```
 
-## 1. Surface fit
+### 1. Surface fit
 
-### What is fitted
+#### What is fitted
 
 The current surface and its fit diagnostic use the same daily BBO option snapshot and the
 same `as_of` date. No second or newer data source is introduced. For every listed expiry,
@@ -60,7 +87,7 @@ IV(x) = a + b x + c x²,  where x = log(K / F)
 
 ![Observed versus fitted current volatility smiles](docs/figures/volatility_surface_fit.png)
 
-### How good is the current fit?
+#### How good is the current fit?
 
 | Scope | Listed smiles / observations | Fit RMSE | Approx. LOO RMSE | Fit inside bid/ask IV band | Listed-quote shape violations |
 |---|---:|---:|---:|---:|---:|
@@ -80,7 +107,7 @@ transparent monitor fit, not a fully arbitrage-free SVI or SABR parameterization
 The public figure contains rounded moneyness-bin aggregates only. Symbols, strikes,
 individual quotes, sizes and market timestamps remain local.
 
-## 2. Classic trades and today's surface
+### 2. Classic trades and today's surface
 
 The generator does not invent structures. It evaluates five standard option packages.
 The table shows the canonical **long** expression; a negative model forecast selects the
@@ -97,7 +124,7 @@ raw option premiums.
 
 All three-value rows are 30D / 60D / 90D. The calendar is defined once per market.
 
-### Plain trading read of the snapshot
+#### Plain trading read of the snapshot
 
 - **WTI ATM volatility slopes downward:** front volatility is materially richer than 90D.
 - **WTI has pronounced upside skew under the stated put-minus-call convention:** the
@@ -116,9 +143,9 @@ features, forecast sign, package economics and validation gates must agree in on
 Exact listed expiries, strikes, premiums, Greeks, vega ratios and executable quantities
 require fresh desk quotes and human review. The public CSV therefore uses role-only legs.
 
-## 3. Feature Importance
+### 3. Feature Importance
 
-### The question it answers
+#### The question it answers
 
 Feature Importance is used here to answer a practical question, not to decorate a model:
 
@@ -158,7 +185,7 @@ visible rather than being collapsed into one unexplained number. Static market a
 controls stay in the forecast model but are excluded from LOFO and the Feature Importance
 Score so they are not presented as alpha.
 
-### Cost boundary
+#### Cost boundary
 
 Feature Importance itself is **not cost-adjusted**. The Ridge target, LOFO error comparison,
 relevance weights and current contributions all use gross surface repricing:
@@ -174,7 +201,7 @@ model's gross Surface view”, not “the package is attractive after costs”. 
 later through the separate historical Risk/Reward Score and the current conservative
 cost gate.
 
-### Frozen inputs by classic trade family
+#### Frozen inputs by classic trade family
 
 The model deliberately uses a small, predefined feature set instead of searching across
 every available column:
@@ -217,7 +244,7 @@ whether the contextual features add value beyond that stronger baseline.
 
 ![Aggregate current Feature Importance results](docs/figures/feature_importance_summary.png)
 
-### What the current analysis says
+#### What the current analysis says
 
 The family aggregates show strong **current attribution** for butterflies and risk
 reversals, while straddles, put wings and calendars have weaker or less consistent current
@@ -243,9 +270,9 @@ promotion.
 The full local effects, weights, feature states, interaction diagnostic and evidence
 statuses are available per row in the [CSV](outputs/classic_trade_ideas.csv).
 
-## 4. Trade-idea scoring
+### 4. Trade-idea scoring
 
-### Complete predefined universe
+#### Complete predefined universe
 
 The primary review universe contains 26 three-session candidates:
 
@@ -259,7 +286,7 @@ The first four families cover WTI and Henry Hub at 30D, 60D and 90D. A second fi
 horizon is retained locally as a stability diagnostic and is never mixed into the primary
 ranking.
 
-### Two deliberately separate component scores
+#### Two deliberately separate component scores
 
 **Feature Importance Score — do today's relevant inputs agree?**
 
@@ -344,7 +371,7 @@ support, but their separate historical package balance is weak. Ranking remains 
 for ordering research review; it is not a probability, P&L estimate or authorization to
 trade.
 
-### Sequential evidence gate
+#### Sequential evidence gate
 
 For signal date `t`:
 
@@ -396,7 +423,7 @@ stops the sequence; later gates become `NOT_EVALUATED`.
 
 All 26 primary rows consequently stop at `model_validation` and remain `NO_TRADE`.
 
-## Reviewer artifacts
+### Reviewer artifacts
 
 | Artifact | Purpose |
 |---|---|
@@ -409,7 +436,7 @@ All 26 primary rows consequently stop at `model_validation` and remain `NO_TRADE
 No other Markdown is needed for the current storyline. Superseded research narratives
 are archived under `old/` and excluded from the receiver package.
 
-## Reproduce locally
+### Reproduce locally
 
 The reviewer-facing snapshot, tests and dashboard require no API key or licensed rows:
 
@@ -454,7 +481,7 @@ That maintainer rebuild uses only:
 `data.allow_databento_requests: false` is the default. The trade-idea rebuild proves zero
 Databento requests and does not download replacement data.
 
-## Data and claim boundary
+### Data and claim boundary
 
 - No raw licensed market rows, contract identifiers, strikes, quotes, sizes or timestamps
   are redistributed.

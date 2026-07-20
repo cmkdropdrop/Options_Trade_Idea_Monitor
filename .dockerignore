@@ -12,6 +12,7 @@
 !docs/figures/volatility_surface_fit.png
 !docs/figures/feature_importance_summary.png
 !docs/figures/trade_idea_ranking.png
+!docs/figures/dashboard_reviewer_path.png
 !outputs/
 !outputs/summary.json
 !outputs/candidate_feasibility_summary.json

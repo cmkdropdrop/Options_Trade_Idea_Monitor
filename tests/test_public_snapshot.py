@@ -464,6 +464,7 @@ def test_publish_and_docker_allowlists_cover_only_small_snapshot_files() -> None
         "volatility_surface_fit.png",
         "feature_importance_summary.png",
         "trade_idea_ranking.png",
+        "dashboard_reviewer_path.png",
     ):
         allowlist_entry = f"!docs/figures/{name}"
         assert allowlist_entry in gitignore
@@ -498,14 +499,16 @@ def test_readme_is_the_only_current_markdown_and_covers_the_four_part_story() ->
         assert clean_markdowns == ["README.md"]
 
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert readme.index("## 3-minute reviewer path") < readme.index("## Technical appendix")
     for heading in (
-        "## 1. Surface fit",
-        "## 2. Classic trades and today's surface",
-        "## 3. Feature Importance",
-        "## 4. Trade-idea scoring",
+        "### 1. Surface fit",
+        "### 2. Classic trades and today's surface",
+        "### 3. Feature Importance",
+        "### 4. Trade-idea scoring",
     ):
         assert heading in readme
     for figure in (
+        "docs/figures/dashboard_reviewer_path.png",
         "docs/figures/volatility_surface_fit.png",
         "docs/figures/feature_importance_summary.png",
         "docs/figures/trade_idea_ranking.png",
@@ -513,6 +516,16 @@ def test_readme_is_the_only_current_markdown_and_covers_the_four_part_story() ->
         assert figure in readme
     assert "outputs/classic_trade_ideas.csv" in readme
     assert "outputs/classic_trade_ideas.json" in readme
+    assert "outputs/historical_worked_case.json" in readme
+    assert "not a\nbacktest" in readme
+    for structure in (
+        "ATM straddle",
+        "25D downside risk reversal",
+        "25D butterfly",
+        "10D/25D put wing",
+        "30x90 ATM calendar",
+    ):
+        assert structure in readme[: readme.index("## Technical appendix")]
     assert "TRADE_IDEA_MONITOR.md" not in readme
     assert "Feature Importance itself is **not cost-adjusted**" in readme
     assert "Risk/Reward Point Score = 100 × Reward / (Reward + Risk)" in readme
